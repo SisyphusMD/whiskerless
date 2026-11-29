@@ -269,3 +269,7 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 263 | pull | closed | [ci: map PROJECT_RULES_TOKEN into the shared jobs](items/0263-ci-map-project-rules-token-into-the-shared-jobs.md) |
 | 264 | issue | closed | [Call project-rules' shared issue-archive workflow](items/0264-call-project-rules-shared-issue-archive-workflow.md) |
 | 265 | pull | closed | [chore(ci): call the shared issue-archive workflow](items/0265-chore-ci-call-the-shared-issue-archive-workflow.md) |
+| 266 | issue | closed | [Vendored release scripts lost their executable bit](items/0266-vendored-release-scripts-lost-their-executable-bit.md) |
+| 267 | pull | closed | [chore(standard): restore the executable bit on the vendored release scripts](items/0267-chore-standard-restore-the-executable-bit-on-the-vendored-re.md) |
+| 268 | issue | closed | [Move the macOS scope check to the light runner pool](items/0268-move-the-macos-scope-check-to-the-light-runner-pool.md) |
+| 269 | pull | closed | [ci(macos): run the macOS scope check on the light runner pool (a 2 s shell check, only light jobs belong there, #268)](items/0269-ci-macos-run-the-macos-scope-check-on-the-light-runner-pool-.md) |
