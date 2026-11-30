@@ -1,7 +1,9 @@
 # CodeRabbit-style review on the house LLM; main's protection requires its `AI review` status.
-# pull_request_target and issue_comment both run this file and the script from main, so a PR
-# cannot change how it is reviewed. A reply on the PR re-runs the review, which can withdraw a
-# finding. Canonical copy: SisyphusMD/project-rules; repos get a copy.
+# The job is SisyphusMD/project-rules main's review.yml, so no repo copies the job
+# (SisyphusMD/project-rules#78), and
+# pull_request_target and issue_comment both run this file from main, so a PR cannot change how
+# it is reviewed. A reply on the PR re-runs the review, which can withdraw a finding.
+# Only this caller is copied. Canonical copy: SisyphusMD/project-rules; repos get a copy.
 name: AI review
 on:
   pull_request_target:
@@ -11,30 +13,15 @@ on:
     types: [created]
 concurrency:
   # One review per PR at a time, never cancelled: the reviewer's own comment also lands in this
-  # group, and cancelling would stop a review between saving its findings and its status.
+  # group, and cancelling would stop a review between saving its findings and its status. It
+  # lives here because Forgejo ignores concurrency in a called workflow.
   group: ai-review-${{ github.event.pull_request.number || github.event.issue.number }}
   cancel-in-progress: false
 jobs:
-  review:
-    name: Review
-    # Replies on PRs only, and never the reviewer's own comment.
-    if: >-
-      github.event_name == 'pull_request_target' ||
-      (github.event.issue.pull_request && github.event.comment.user.login != 'forgejo-actions')
-    runs-on: ubuntu-latest
-    # Above the script's MODEL_DEADLINE (40 minutes) plus its API calls.
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Review the PR
-        env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # read:issue only, for linked issues in other repos.
-          ISSUE_READ_TOKEN: ${{ secrets.ISSUE_READ_TOKEN }}
-          FORGEJO_URL: ${{ github.server_url }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
-          # Keyless proxy in forgejo-runner (bryantserver/k8s apps/forgejo/runner/llm-proxy).
-          LLM_URL: http://studio-llm.forgejo-runner.svc.cluster.local:8080/v1/chat/completions
-          MODEL: qwen3.8-flash-next
-        run: python3 -I .forgejo/scripts/ai-review.py
+  shared-review:
+    uses: SisyphusMD/project-rules/.forgejo/workflows/review.yml@main
+    secrets:
+      # read:issue only, for linked issues in other repos.
+      ISSUE_READ_TOKEN: ${{ secrets.ISSUE_READ_TOKEN }}
+      # Read-only on the owner's private .project-rules manifest, which the review reads.
+      PROJECT_RULES_TOKEN: ${{ secrets.PROJECT_RULES_TOKEN }}

@@ -10,6 +10,16 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   name) from a per-model profile, so a second robot model can be provisioned without changing
   the BLE code. `whiskerless provision` is unchanged. (#217)
 
+- The vendored release scripts are executable again, matching the standard (project-rules#159; #266).
+
+- issue-archive calls project-rules' shared workflow instead of carrying a copy of the job and script (#264).
+- The CI and AI review callers hand the owner's read-only `PROJECT_RULES_TOKEN` to the shared jobs, which will read the owner's private `.project-rules` manifest (SisyphusMD/project-rules#143).
+- CI and AI review call project-rules' shared workflows instead of carrying copies of the jobs (#259).
+- Run the gate scripts and the rules from project-rules main instead of this repo's copies (copies drift) (#256).
+- Bring the AI review copy up to project-rules 72f8fcc (an answer cut off while still reasoning is asked once more under the answer schema) (#252).
+- Bring the AI review copy up to project-rules 64b857c (connect retry, malformed-answer re-ask, pinned checkout) (#247).
+- Use Forgejo for CLI update checks, the Homebrew tap and notification blueprint imports (#228).
+
 - A settings write now needs `allow_dangerous` when its value is outside the range the setting
   can hold and was tested in, such as a clean-cycle wait of 0 or 31 minutes, a panel brightness level over 100,
   or any write to debug mode (`0x05`), which has never been tested. Until now every settings

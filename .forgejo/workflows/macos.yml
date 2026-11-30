@@ -25,7 +25,7 @@ jobs:
     name: Does this push need a Mac
     # packaging/macos-scope.sh: a Renovate branch that changes only Linux-side files skips the
     # macOS job below; main, tags and every other branch always run in full.
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.LIGHT_RUNNER || 'ubuntu-latest' }}
     outputs:
       macos: ${{ steps.scope.outputs.macos }}
     steps:
