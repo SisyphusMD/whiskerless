@@ -20,7 +20,7 @@ Still to do before merge: provision a real LR4 with this branch and confirm it c
 ## forgejo-actions, 2026-11-19T16:53:37-08:00
 
 <!-- ai-review -->
-**AI review** of `8a088d9dfe`: Clean extraction of model-specific provisioning details into a `ProvisioningProfile` interface, with the LR4 profile moved to `devices/litter_robot_4/provisioning.py`. The shared BLE code no longer names any model, the CLI passes the LR4 profile explicitly, and new tests verify cross-model rejection and profile-driven behaviour. Docs and CHANGELOG are updated in the same PR.
+**AI review** of `7195ba3bff`: Clean extraction of model-specific provisioning details into a per-model `ProvisioningProfile`, with the LR4 profile moved verbatim to `devices/litter_robot_4/provisioning.py`. The shared BLE sequence is now model-agnostic, tests cover cross-model rejection and profile-driven scan/provision, and the breaking change is documented. No issues found.
 
 ### Withdrawn
 

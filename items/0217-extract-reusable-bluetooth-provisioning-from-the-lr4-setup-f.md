@@ -40,3 +40,7 @@ Status (2026-11-20): PR #235 is up to date with main (merge d8095e7, plus 8a088d
 Next, needs Cody home: run `whiskerless provision` from the branch while he holds Connect on the LR4, confirm the robot reaches the broker, then merge #235 with /forgejo-merge, clean up and close this.
 
 After that, in order: #221 (held so its CONTRIBUTING.md edit does not put #235 behind main again), #234 (split cli.py), rebase #188 onto the profile seam, #222 (needs Cody home).
+
+## cody, 2026-11-29T19:17:47-08:00
+
+Status (2026-11-29): PR #235 is back up to date with main (merge 7195ba3). The only conflict was CHANGELOG.md; the #217 entry sits directly under `## [Unreleased]` with main's new entries after it. The auto-merged cli.py passes locally (1596 tests, 99.19% coverage, ruff and mypy clean). All 23 checks are green on 7195ba3, and the AI review found nothing (F1 stays withdrawn). Next: the real-LR4 check from the 11/20 status (run `whiskerless provision` from the branch while Cody holds Connect, then confirm the robot reaches the broker), then the planner merges #235 with /forgejo-merge. Branch chore/217-ble-provisioning-profile; the old worktree is removed.
