@@ -273,3 +273,5 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 267 | pull | closed | [chore(standard): restore the executable bit on the vendored release scripts](items/0267-chore-standard-restore-the-executable-bit-on-the-vendored-re.md) |
 | 268 | issue | closed | [Move the macOS scope check to the light runner pool](items/0268-move-the-macos-scope-check-to-the-light-runner-pool.md) |
 | 269 | pull | closed | [ci(macos): run the macOS scope check on the light runner pool (a 2 s shell check, only light jobs belong there, #268)](items/0269-ci-macos-run-the-macos-scope-check-on-the-light-runner-pool-.md) |
+| 270 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 87100a8](items/0270-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
+| 271 | pull | closed | [chore(deps): update ghcr.io/hacs/action:main docker digest to cd00fe1](items/0271-chore-deps-update-ghcr-io-hacs-action-main-docker-digest-to-.md) |

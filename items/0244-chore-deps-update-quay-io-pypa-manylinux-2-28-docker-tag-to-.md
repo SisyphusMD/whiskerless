@@ -44,7 +44,7 @@ No tests: dependency pins and their generated files are checked by the existing 
 ## forgejo-actions, 2026-11-20T23:09:02-08:00
 
 <!-- ai-review -->
-**AI review** of `5660635ab3`: Straightforward Renovate dependency bump of the manylinux_2_28 Docker image tag and digest, properly pinned and annotated. No correctness, security, or process issues beyond the previously noted `Refs` vs `Closes` suggestion.
+**AI review** of `d21586cc19`: Single-line Renovate bump of the manylinux_2_28 Docker image tag and digest in packaging/release-pins.env. The change is minimal, correctly updates both tag and digest, and is exercised by existing CI build jobs. The only outstanding item is the pre-existing suggestion about `Refs` vs `Closes` issue-link syntax for standing Renovate issues.
 
 ### Open
 
