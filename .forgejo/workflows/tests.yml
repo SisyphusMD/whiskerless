@@ -510,7 +510,7 @@ jobs:
         run: |
           set -euo pipefail
           # renovate: datasource=docker depName=ghcr.io/home-assistant/hassfest
-          HASSFEST="ghcr.io/home-assistant/hassfest:latest@sha256:87100a8ffa3c996845edb730f7772ae77e3445f2a8a522555e98cc86fb192686"
+          HASSFEST="ghcr.io/home-assistant/hassfest:latest@sha256:257de4d234d799f03b4bf678055f3be1d81f495a24074a50929c0b89beff1ada"
           cid=""
           trap 'test -z "$cid" || docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
           cid=$(docker create "image-mirror.lan.bryantserver.com/$HASSFEST")
