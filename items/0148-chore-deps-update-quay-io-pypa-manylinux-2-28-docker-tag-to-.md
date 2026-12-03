@@ -2,7 +2,7 @@
 
 - Kind: pull, state: closed, by renovate, created 2026-11-01T05:11:37-08:00
 - Labels: none; milestone: none
-- refs/pull/148/head -> main, merged: True
+- renovate/quay.io-pypa-manylinux_2_28-2026.x -> main, merged: True
 
 This PR contains the following updates:
 
