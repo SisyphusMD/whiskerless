@@ -277,7 +277,7 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 271 | pull | closed | [chore(deps): update ghcr.io/hacs/action:main docker digest to cd00fe1](items/0271-chore-deps-update-ghcr-io-hacs-action-main-docker-digest-to-.md) |
 | 272 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 257de4d](items/0272-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 273 | pull | closed | [chore(deps): update ubuntu-26.04-current:26.04 docker digest to 2431ef4](items/0273-chore-deps-update-ubuntu-26-04-current-26-04-docker-digest-t.md) |
-| 274 | pull | open | [chore(deps): update quay.io/pypa/manylinux_2_28 docker tag to v2026.12.01-1](items/0274-chore-deps-update-quay-io-pypa-manylinux-2-28-docker-tag-to-.md) |
+| 274 | pull | open | [chore(deps): update quay.io/pypa/manylinux_2_28 docker tag to v2026.12.03-1](items/0274-chore-deps-update-quay-io-pypa-manylinux-2-28-docker-tag-to-.md) |
 | 275 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 82cc3e9](items/0275-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 276 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 75a1803](items/0276-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 277 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to fde7847](items/0277-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
