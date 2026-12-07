@@ -2525,7 +2525,9 @@ def test_claimed_python_floor_is_installed_and_fully_tested() -> None:
     floor_job = _job(CI.read_text(), "quality-floor")
 
     assert 'requires-python = ">=3.11"' in project
-    assert 'python-version: "3.11.0"' in floor_job
+    assert 'uv venv --seed --python 3.11 ' in floor_job
+    handoff = 'echo "$RUNNER_TEMP/floor/bin" >> "$GITHUB_PATH"'
+    assert handoff in floor_job, "floor python not on PATH"
     assert 'pip install -e ".[dev,ble]"' in floor_job
     assert "--cov-fail-under=99" in floor_job, "the floor job runs less than the full suite"
 

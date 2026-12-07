@@ -88,11 +88,22 @@ jobs:
         id: setup_python_1
         continue-on-error: true
         with:
-          python-version: "3.11.0"
+          python-version: "3.15.2"
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         if: steps.setup_python_1.outcome != 'success'
         with:
-          python-version: "3.11.0"
+          python-version: "3.15.2"
+      - name: Install the floor interpreter (Python 3.11)
+        # setup-python has no 3.11.0 build for the current runner image, and uv's managed
+        # Python builds carry only the newest patch of each minor, so the floor is tested at
+        # the oldest minor requires-python advertises: the newest 3.11.x. A 3.12-only API
+        # still fails here, which is what the floor job exists to catch.
+        run: |
+          python -m pip install --upgrade pip uv
+          uv venv --seed --python 3.11 "$RUNNER_TEMP/floor"
+          echo "$RUNNER_TEMP/floor/bin" >> "$GITHUB_PATH"
+          echo "VIRTUAL_ENV=$RUNNER_TEMP/floor" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/floor/bin/python" -c 'import sys; assert sys.version_info[:2] == (3, 11), sys.version'
       - name: Install
         run: |
           python -m pip install --upgrade pip
@@ -208,17 +219,22 @@ jobs:
         id: setup_python_3
         continue-on-error: true
         with:
-          # The oldest interpreter pyproject advertises, with the oldest
-          # dependencies it advertises — the combination a user on a long-term
-          # distro actually gets, and the one nothing else here exercises.
-          python-version: "3.11.0"
+          python-version: "3.15.2"
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         if: steps.setup_python_3.outcome != 'success'
         with:
-          # The oldest interpreter pyproject advertises, with the oldest
-          # dependencies it advertises — the combination a user on a long-term
-          # distro actually gets, and the one nothing else here exercises.
-          python-version: "3.11.0"
+          python-version: "3.15.2"
+      - name: Install the floor interpreter (Python 3.11)
+        # setup-python has no 3.11.0 build for the current runner image, and uv's managed
+        # Python builds carry only the newest patch of each minor, so the floor is tested at
+        # the oldest minor requires-python advertises: the newest 3.11.x. A 3.12-only API
+        # still fails here, which is what the floor job exists to catch.
+        run: |
+          python -m pip install --upgrade pip uv
+          uv venv --seed --python 3.11 "$RUNNER_TEMP/floor"
+          echo "$RUNNER_TEMP/floor/bin" >> "$GITHUB_PATH"
+          echo "VIRTUAL_ENV=$RUNNER_TEMP/floor" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/floor/bin/python" -c 'import sys; assert sys.version_info[:2] == (3, 11), sys.version'
       - name: Install at the declared minimums
         # `lowest-direct` pins what this project declares (aiomqtt 2.0.0, bleak
         # 0.22.0) while letting their own dependencies resolve normally. A plain
@@ -226,7 +242,7 @@ jobs:
         # not claim to support and cannot fix.
         run: |
           python -m pip install --upgrade pip uv
-          uv pip install --system --resolution lowest-direct -e ".[dev,ble]"
+          uv pip install --resolution lowest-direct -e ".[dev,ble]"
       - name: Pytest (library, at the floors)
         # No coverage gate: this job answers "does the advertised minimum work",
         # and the ceiling jobs already hold the line on coverage.

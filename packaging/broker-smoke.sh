@@ -154,7 +154,7 @@ fi
 # The document is retained, so `state` gets it on subscribe; no robot has to be
 # simulated for the read path.
 out="$(WHISKERLESS_HOME="$store" "$CLI" state --serial "$SERIAL" </dev/null 2>&1)"; rc=$?
-if [ "$rc" -eq 0 ] && [ -n "$out" ] && ! printf '%s' "$out" | grep -qiE "error|timed out|refused"; then
+if [ "$rc" -eq 0 ] && [ -n "$out" ] && ! grep -qiE "error|timed out|refused" <<<"$out"; then
   pass "state connected over TLS and returned a document"
 else
   fail "state did not read the retained document (exit $rc)"
@@ -168,7 +168,7 @@ fi
 # or silently stopped mapping a field, fails here. Matching on a heading would
 # pass while printing nothing but headings.
 for want in "robot_status = ready" "litter_level = 62" "waste_drawer_level = 35" "litter_level_mm = 455"; do
-  if printf '%s\n' "$out" | grep -qE "^[[:space:]]*${want}\$"; then
+  if grep -qE "^[[:space:]]*${want}\$" <<<"$out"; then
     pass "decoded $want"
   else
     fail "state did not decode '$want' from the recorded document"
