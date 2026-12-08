@@ -535,8 +535,17 @@ def test_no_job_pip_installs_into_whatever_interpreter_it_finds() -> None:
                 # different program, and demanding a Python for it would be a false alarm.
                 # The shared CI lint step installs into the venv it creates itself.
                 venv_created = False
+                # What the floor helper's heredoc runs is installed inside the pinned image, not
+                # into this runner's interpreter. Only that exact invocation is exempt.
+                in_image = False
                 for line in body.splitlines():
                     command = line.strip()
+                    if in_image:
+                        in_image = command != "SCRIPT"
+                        continue
+                    if command == "bash packaging/run-in-floor.sh <<'SCRIPT'":
+                        in_image = True
+                        continue
                     if command == "python3 -I -m venv /tmp/lint":
                         venv_created = True
                     if venv_created:
