@@ -94,7 +94,7 @@ export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
 
 # Tapped from Forgejo, the primary. The GitHub copy is a push mirror and can lag
 # a tap update by a poll interval — long enough to bottle the previous version.
-if ! brew tap | grep -qx "$TAP"; then
+if ! grep -qx "$TAP" < <(brew tap); then
   # A clone over the network, for the same reason as the update above.
   sh "$here/retry.sh" 5 brew tap "$TAP" "https://forgejo.bryantserver.com/${OWNER}/homebrew-tap.git"
 fi
@@ -107,7 +107,7 @@ tapdir="$(brew --repo "$TAP")"
 #
 # Guarded on the subcommand existing, not on its exit status: an older Homebrew has no `trust` and
 # needs none, while a `trust` that exists and fails is a real problem and must stop the build.
-if brew commands 2>/dev/null | tr ' ' '\n' | grep -qx trust; then
+if grep -qx trust < <(brew commands 2>/dev/null | tr ' ' '\n'); then
   brew trust "$TAP"
 fi
 

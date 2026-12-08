@@ -6,7 +6,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-- CI works again on the current runner image and ShellCheck: the Python 3.11.0 floor jobs run in the official python:3.11.0 image through `packaging/run-in-floor.sh` (setup-python has no 3.11.0 build for Ubuntu 26.04), `cp -r` becomes `cp -R` in `hacs-smoke.sh`, the repo's own scripts no longer pipe into `grep -q` (SC2337), and `ci.yml` is re-copied from the standard (#284).
+- CI works again on the current runner image and ShellCheck: the Python 3.11.0 floor jobs run in the official python:3.11.0 image through `packaging/run-in-floor.sh` (setup-python has no 3.11.0 build for Ubuntu 26.04), `cp -r` becomes `cp -R` in `hacs-smoke.sh`, the repo's own scripts no longer pipe into `grep -q` (SC2337), `ci.yml` is re-copied from the standard, and the vendored standard moves to v0.3.2, which carries the fixed shared scripts (#284).
 - The vendored release scripts are executable again, matching the standard (project-rules#159; #266).
 
 - issue-archive calls project-rules' shared workflow instead of carrying a copy of the job and script (#264).
