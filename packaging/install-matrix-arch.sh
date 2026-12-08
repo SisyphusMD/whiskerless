@@ -93,9 +93,9 @@ echo "bounding the build cache at ${cache_gb}GB"
 # buildx renamed `--keep-storage` to `--max-used-space`; the runner's version is whatever
 # setup-buildx-action installed. Detected rather than assumed, because the wrong flag makes the
 # prune fail and a swallowed failure here reads exactly like a prune that worked.
-if docker buildx prune --help 2>&1 | grep -q -- --max-used-space; then
+if grep -q -- --max-used-space < <(docker buildx prune --help 2>&1); then
   PRUNE_LIMIT=(--max-used-space "${cache_gb}GB")
-elif docker buildx prune --help 2>&1 | grep -q -- --keep-storage; then
+elif grep -q -- --keep-storage < <(docker buildx prune --help 2>&1); then
   PRUNE_LIMIT=(--keep-storage "${cache_gb}GB")
 else
   # Neither flag: a full prune still bounds the disk, just less kindly.

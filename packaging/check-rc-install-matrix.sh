@@ -43,7 +43,10 @@ get() {  # get <url> — fails loudly rather than letting an error read as "no r
 # from the LOCAL tags, then checked against the forge below.
 git rev-parse --git-dir >/dev/null 2>&1 || {
   echo "::error::not a git checkout — the candidate is derived from the local tags" >&2; exit 1; }
-git tag -l 'v*.*.*' | grep -q . || {
+# Listed first: a listing that fails part-way must stop here rather than read as "some tags exist".
+all_tags="$(git tag -l 'v*.*.*')" || {
+  echo "::error::could not list the release tags" >&2; exit 1; }
+grep -q . <<<"$all_tags" || {
   echo "::error::this checkout has no release tags (a shallow clone?) — refusing to conclude there is no candidate" >&2; exit 1; }
 rc="$(git tag -l "v${VERSION}-rc.*" \
   | sed -n "s#^v${VERSION//./\\.}-rc\.\([0-9]\{1,\}\)\$#\1#p" \

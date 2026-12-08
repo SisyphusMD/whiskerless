@@ -52,7 +52,7 @@ grep -Fq "pkgutil --forget $identifier" <<<"$out" \
 sudo pkgutil --forget "$identifier"
 
 { [ ! -e "$bin" ] && [ ! -L "$bin" ]; } || { echo "::error::uninstall left $bin behind" >&2; exit 1; }
-if pkgutil --pkgs | grep -qx "$identifier"; then
+if grep -qx "$identifier" < <(pkgutil --pkgs); then
   echo "::error::the package receipt survived" >&2
   exit 1
 fi

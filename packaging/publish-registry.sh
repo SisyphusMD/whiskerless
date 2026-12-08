@@ -223,7 +223,7 @@ verify() {  # verify <type> <registry-version> <expected-file>...
     "https://${host}/api/v1/packages/${OWNER}/${type}/${PKG}/${rv}/files" | jq -r '.[].name') || {
       echo "::error::could not list $type files for $PKG $rv"; return 1; }
   for want in "$@"; do
-    printf '%s\n' "$listed" | grep -Fqx "$want" || missing="$missing $want"
+    grep -Fqx "$want" <<<"$listed" || missing="$missing $want"
   done
   if [ -n "$missing" ]; then
     echo "::error::$type registry is missing:$missing"

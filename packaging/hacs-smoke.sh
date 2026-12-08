@@ -27,7 +27,7 @@ echo "== HACS smoke: $TAG"
 curl -fsSL "$FORGE/SisyphusMD/whiskerless/archive/${TAG}.tar.gz" -o "$work/repo.tgz"
 mkdir -p "$work/extract" "$work/cfg/custom_components"
 tar xzf "$work/repo.tgz" -C "$work/extract"
-cp -r "$work"/extract/*/custom_components/whiskerless "$work/cfg/custom_components/"
+cp -R "$work"/extract/*/custom_components/whiskerless "$work/cfg/custom_components/"
 
 manifest="$work/cfg/custom_components/whiskerless/manifest.json"
 declared="$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['version'])" "$manifest")"

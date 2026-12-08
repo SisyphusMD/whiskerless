@@ -2525,7 +2525,10 @@ def test_claimed_python_floor_is_installed_and_fully_tested() -> None:
     floor_job = _job(CI.read_text(), "quality-floor")
 
     assert 'requires-python = ">=3.11"' in project
-    assert 'python-version: "3.11.0"' in floor_job
+    assert "bash packaging/run-in-floor.sh" in floor_job
+    runner = (REPO / "packaging" / "run-in-floor.sh").read_text()
+    assert re.search(r'FLOOR_IMAGE="python:3\.11\.0@sha256:[0-9a-f]{64}"', runner)
+    assert "sys.version_info[:3] == (3, 11, 0)" in runner
     assert 'pip install -e ".[dev,ble]"' in floor_job
     assert "--cov-fail-under=99" in floor_job, "the floor job runs less than the full suite"
 
@@ -2534,7 +2537,7 @@ def test_claimed_python_floor_is_installed_and_fully_tested() -> None:
     floor_rules = [
         rule
         for rule in _renovate()["packageRules"]
-        if rule.get("matchManagers") == ["github-actions"]
+        if rule.get("matchManagers") == ["custom.regex"]
         and rule.get("matchDepNames") == ["python"]
         and rule.get("matchCurrentValue") == r"/^3\.11\.0$/"
     ]

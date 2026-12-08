@@ -647,7 +647,7 @@ while IFS= read -r stem; do
       fi
       if [ -z "$parches" ]; then missing_stable="$missing_stable $ptype/no-files"; continue; fi
       for parch in $parches; do
-        printf '%s\n' "$sarches" | grep -Fqx "$parch" \
+        grep -Fqx "$parch" <<<"$sarches" \
           || missing_stable="$missing_stable $ptype/$parch"
         for pdist in testing stable; do
           if index_has "$ptype" "$pdist" "$parch" "$pversion"; then here_code=0; else here_code=$?; fi
@@ -675,7 +675,7 @@ while IFS= read -r stem; do
       # settles the outcome on its own, and an unreadable index sitting beside it changed nothing —
       # counting that would redden a sweep whose decision was never in doubt, and a guard that cries
       # wolf is one an operator learns to skip.
-      if ! printf '%s' "$missing_stable" | tr ' ' '\n' | grep -v '^$' | grep -qv '(unreadable)$'; then
+      if ! grep -qv '(unreadable)$' < <(printf '%s' "$missing_stable" | tr ' ' '\n' | grep -v '^$'); then
         undetermined=$((undetermined + 1))
       fi
       continue

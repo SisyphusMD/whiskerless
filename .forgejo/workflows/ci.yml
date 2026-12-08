@@ -13,8 +13,12 @@ on:
     types: [opened, edited, synchronize, reopened]
 concurrency:
   # Per PR and event: under pull_request_target github.ref is main for every PR.
+  # Queued, never cancelled: Forgejo re-posts a cancelled job's "Has been cancelled" failure each
+  # time its runner reports, on the same head as the newer run, so it could have the last word on
+  # a green PR (#183). Queued runs start oldest first, so the newest run finishes, and reports, last.
+  # An older run that no runner can take blocks the newer ones: cancel it by hand.
   group: ci-${{ github.event_name }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   shared-gate:
     uses: SisyphusMD/project-rules/.forgejo/workflows/gate.yml@main

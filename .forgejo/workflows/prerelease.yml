@@ -151,30 +151,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Retried in-step: a transient versions-manifest fetch failure took all five CI
-      # jobs down together on 2026-08-17, and Forgejo exposes no rerun endpoint, so
-      # recovery has to happen inside the job. The guard is `!= 'success'`, not
-      # `== 'failure'`: if a runner ever leaves `outcome` unset, an equality test would
-      # silently skip the retry AND `continue-on-error` would have swallowed the first
-      # failure, letting later steps run against whatever interpreter happened to be
-      # present. This way an unknown outcome retries, and a failed retry fails the job.
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        id: setup_python_2
-        continue-on-error: true
-        with:
-          python-version: "3.11.0"
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        if: steps.setup_python_2.outcome != 'success'
-        with:
-          python-version: "3.11.0"
-      - name: Install and test
+      - name: Install and test at Python 3.11.0
+        # The official 3.11.0 image: setup-python has no 3.11.0 build for the current runner image,
+        # and uv's managed builds carry only the newest patch of each minor.
         run: |
+          bash packaging/run-in-floor.sh <<'SCRIPT'
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,ble]"
           ruff check $(git ls-files '*.py' | tr '\n' ' ')
           mypy
           pytest -q --cov=whiskerless --cov-report=term-missing --cov-config=pyproject.toml --cov-fail-under=99
           coverage report --include='*/safety.py' --fail-under=100
+          SCRIPT
 
   dependency-floor-gate:
     name: Qualify the declared dependency minimums
@@ -187,28 +175,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Retried in-step: a transient versions-manifest fetch failure took all five CI
-      # jobs down together on 2026-08-17, and Forgejo exposes no rerun endpoint, so
-      # recovery has to happen inside the job. The guard is `!= 'success'`, not
-      # `== 'failure'`: if a runner ever leaves `outcome` unset, an equality test would
-      # silently skip the retry AND `continue-on-error` would have swallowed the first
-      # failure, letting later steps run against whatever interpreter happened to be
-      # present. This way an unknown outcome retries, and a failed retry fails the job.
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        id: setup_python_3
-        continue-on-error: true
-        with:
-          python-version: "3.11.0"
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        if: steps.setup_python_3.outcome != 'success'
-        with:
-          python-version: "3.11.0"
-      - name: Install at the declared minimums and test
+      - name: Install at the declared minimums and test at Python 3.11.0
+        # The official 3.11.0 image: setup-python has no 3.11.0 build for the current runner image,
+        # and uv's managed builds carry only the newest patch of each minor.
         run: |
+          bash packaging/run-in-floor.sh <<'SCRIPT'
           python -m pip install --upgrade pip uv
           uv pip install --system --resolution lowest-direct -e ".[dev,ble]"
           python -c "import aiomqtt, bleak; print('floors installed')"
           pytest -q
+          SCRIPT
 
   integration-gate:
     name: Qualify the integration (Python 3.13)

@@ -132,7 +132,7 @@ tap_ready() {  # tap_ready <release-json>
   rb=$(fetch "$FORGE/$PROJECT_TAP_SLUG/raw/branch/main/Formula/$FORMULA.rb") || return 1
   # Fixed-string and including the closing quote: unanchored, rc.2 is a prefix of
   # rc.28 and matches its root_url.
-  printf '%s\n' "$rb" | grep -qF "releases/download/${TAG}\"" || return 1
+  grep -qF "releases/download/${TAG}\"" <<<"$rb" || return 1
   have=$(printf '%s\n' "$rb" | awk '/^ *bottle do$/,/^ *end$/' \
            | sed -n 's/.*"\([0-9a-f]\{64\}\)".*/\1/p' | LC_ALL=C sort -u)
   # The outer manifest key is tap-qualified; `formula.name` is the short name,
@@ -179,8 +179,8 @@ github_ready() {
   # No version match needed: the query is already scoped to this tag's release, so any .deb under
   # it is this tag's. Both arches, because they upload one after the other and a poll landing
   # between them would release the arm64 legs against a GitHub release that only has amd64.
-  printf '%s\n' "$names" | grep -q -- "_amd64.deb$" && \
-  printf '%s\n' "$names" | grep -q -- "_arm64.deb$"
+  grep -q -- "_amd64.deb$" <<<"$names" && \
+  grep -q -- "_arm64.deb$" <<<"$names"
 }
 
 # Spaced on its own cadence, not the loop's, and sized to the authenticated ceiling of
@@ -279,7 +279,7 @@ missing_roles() {  # missing_roles <asset-names>
   fi
   # Bottles are not a reconciled role (see asset-roles.sh), but a release is not installable
   # without them, so they are waited for here by name.
-  printf '%s\n' "$names" | grep -q 'bottle\.tar\.gz$' || missing="$missing *.bottle.tar.gz"
+  grep -q 'bottle\.tar\.gz$' <<<"$names" || missing="$missing *.bottle.tar.gz"
   printf '%s' "$missing"
 }
 

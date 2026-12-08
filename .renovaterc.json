@@ -236,7 +236,10 @@
     {
       "description": "DELIBERATELY OLD (see the block of rules sharing this prefix): this version is pinned low on purpose because something is tested against it. Renovate cannot know that newer is WORSE here \u2014 a bump deletes the test rather than updating it, and nothing goes red. 3.11.0 is the literal floor pyproject advertises (requires-python), and these jobs exist to prove the library still runs there. Renovate must not move even the patch: \"3.11\" resolves to the newest 3.11.x, which is a floor nobody actually has, and bumping deletes the test rather than updating it. Raise only together with requires-python.",
       "matchManagers": [
-        "github-actions"
+        "custom.regex"
+      ],
+      "matchDatasources": [
+        "docker"
       ],
       "matchDepNames": [
         "python"
@@ -288,7 +291,8 @@
       "managerFilePatterns": [
         "/(\\.github|\\.forgejo)/workflows/.+\\.ya?ml$/",
         "/^packaging/.+\\.Dockerfile$/",
-        "/^packaging/release-pins\\.env$/"
+        "/^packaging/release-pins\\.env$/",
+        "/^packaging\\/run-in-floor\\.sh$/"
       ],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>docker) depName=(?<depName>\\S+)(?: packageName=(?<packageName>\\S+))?\\s+[^\\n]*?:(?<currentValue>[\\w][\\w.-]*)@(?<currentDigest>sha256:[0-9a-f]+)"
