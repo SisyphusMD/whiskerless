@@ -424,7 +424,7 @@ jobs:
           # renovate: datasource=docker depName=rocky-10-current packageName=rockylinux/rockylinux
           RHEL_CURRENT_IMAGE="rockylinux/rockylinux:10@sha256:d24beedc58f79b9e0e9289fedaa4fcbcbe692b1438883a86f177fd7c51053ca8"
           # renovate: datasource=docker depName=opensuse-leap-16-current packageName=opensuse/leap
-          OPENSUSE_IMAGE="opensuse/leap:16.0@sha256:a4115e2f5aea9712a7c73974fd94000a034fc3051ef29b5f7722fbf04070dd9d"
+          OPENSUSE_IMAGE="opensuse/leap:16.0@sha256:d6beaafc1474b65014958cc519a5cecaa4807e7c392cd147a7884375e6d29fff"
           export DEBIAN_FLOOR_IMAGE DEBIAN_CURRENT_IMAGE
           export UBUNTU_FLOOR_IMAGE UBUNTU_CURRENT_IMAGE
           export FEDORA_FLOOR_IMAGE FEDORA_CURRENT_IMAGE
