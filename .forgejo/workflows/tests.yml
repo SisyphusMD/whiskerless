@@ -3,15 +3,16 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'gitea-mq/**']
   # Nothing retries an infra failure automatically, so without this a transient runner
   # fault (`actions/setup-python` failing to fetch its versions manifest took all five jobs
   # down on 2026-08-17) leaves main red until someone dispatches a fresh run.
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Queue pushes get separate groups so each candidate can report its own checks.
+  group: ${{ github.workflow }}-${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/gitea-mq/') && github.run_id || github.ref }}
+  cancel-in-progress: false
 
 jobs:
   quality:
@@ -482,7 +483,10 @@ jobs:
 
   hacs:
     name: HACS (repository validation)
-    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.flow == 0)
+    # HACS waits for this exact SHA on the GitHub mirror. Skip temporary queue pushes.
+    if: >-
+      (github.event_name != 'push' || !startsWith(github.ref, 'refs/heads/gitea-mq/')) &&
+      (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.flow == 0))
     runs-on: ubuntu-latest
     steps:
       - name: Validate the mirror the way HACS will
