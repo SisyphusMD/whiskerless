@@ -4,8 +4,8 @@
 # Run by Renovate as a postUpgradeTask on the update branch. The case that makes this mandatory:
 # PYTHON_SHA256 guards the CPython tarball the Linux binaries are built from, and Renovate's
 # python-version datasource bumps PYTHON_VERSION without knowing that checksum. Patch updates
-# automerge, so without this a Python bump would sail through green and then fail every subsequent
-# tagged release inside linux.Dockerfile, where the sha256 is verified.
+# enter the merge queue automatically, so a stale checksum could land and break tagged releases
+# inside linux.Dockerfile, where the sha256 is verified.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 pins="$here/release-pins.env"

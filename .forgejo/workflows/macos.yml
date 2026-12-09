@@ -3,8 +3,8 @@ name: macOS
 # The native macOS legs, each in its own VM on our own Mac: the oldest supported macOS (15) and the
 # newest (27). They run the test suite and the Homebrew formula smoke on every pushed commit, and
 # both jobs are required checks on main. The release workflows refuse a commit whose run here is not
-# fully green (packaging/check-forgejo-ci.sh). Renovate merges by itself and waits for every status,
-# so while a VM is down, Renovate's merges wait for it.
+# fully green (packaging/check-forgejo-ci.sh). The merge queue waits for both macOS legs, so while
+# a VM is down, queued merges wait for it.
 #
 # Push to every branch: a prerelease can be cut from any branch, and its gate needs a verdict for
 # that exact commit. No pull_request trigger: a same-repository branch already runs on push, and an

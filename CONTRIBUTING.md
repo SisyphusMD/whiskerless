@@ -263,7 +263,8 @@ The standard gate contexts are `CI / Issue link (pull_request_target)`,
 `CI / Lint (pull_request_target)`, `CI / Secrets (pull_request_target)` and `AI review`.
 Each needs a passing and a failing run on a real pull request before it is added to protection.
 
-The repository workflow in `.forgejo/workflows/tests.yml` publishes the existing checks:
+The `tests.yml` and `macos.yml` workflows in `.forgejo/workflows/` report the
+following required checks on `main`.
 
 - `CI / Compile-check the release path (bundle, packages, formula) (pull_request)`
 - `CI / Lint, type-check, test (library, 3.11 floor) (pull_request)`
@@ -274,6 +275,15 @@ The repository workflow in `.forgejo/workflows/tests.yml` publishes the existing
 - `CI / Type-check + test the integration (pull_request)`
 - `macOS / macOS floor (macos-15-vm) (push)`
 - `macOS / macOS current (macos-27-vm) (push)`
+
+Merges to `main` go through the merge queue, whose `gitea-mq` check is also
+required. The queue tests each PR merged onto `main` on a `gitea-mq/**` push and
+waits for the seven `CI` contexts (reported as `(push)`) and both macOS contexts.
+
+The `CI` jobs use the self-hosted `ubuntu-latest` runner, with Docker and Buildx
+for the packaging checks. The `macos-15-vm` and `macos-27-vm` runners need Homebrew.
+Renovate adds `merge-queue` to eligible patch, minor and digest updates. Major
+updates and dependencies held for review need a maintainer to queue them.
 
 ## Break-glass
 
