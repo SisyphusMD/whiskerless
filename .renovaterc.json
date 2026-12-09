@@ -59,13 +59,22 @@
       ]
     },
     {
-      "description": "Automerge patch, minor and digest updates. Every dependency that ships or builds this project is exercised by a CI job \u2014 two suites at a 99% floor, two strict mypy invocations, a 25-channel install matrix and hassfest \u2014 and Renovate only automerges on green, so a breaking bump fails the PR before it can merge. Runtime deps are declared as floors and no rangeStrategy is set, so a satisfied `>=` bound never moves: what lands here is the dev toolchain and the pinned action SHAs. Major updates, and the holds below, are reviewed by hand.",
+      "description": "Queue patch, minor and digest updates except the dependencies held for manual review below.",
       "matchUpdateTypes": [
         "patch",
         "minor",
         "digest"
       ],
-      "automerge": true
+      "matchDepNames": [
+        "!SisyphusMD/project-rules",
+        "!quay.io/pypa/manylinux_2_28",
+        "!bleak",
+        "!https://code.forgejo.org/forgejo/upload-artifact",
+        "!https://code.forgejo.org/forgejo/download-artifact"
+      ],
+      "addLabels": [
+        "merge-queue"
+      ]
     },
     {
       "description": "The shellcheck image pin is owned by the shared standard: it lives in the VENDORED packaging/shellcheck-all.sh, and this repo also carries an inline copy in the fork-PR workflow, which must stay byte-equal to it (a test asserts that). Renovate cannot move both halves consistently - bumping the vendored file fails the drift check, bumping only the workflow breaks the equality - so the bump happens in project-rules and arrives here as a re-vendor that updates both copies in one commit.",
@@ -88,7 +97,7 @@
       ]
     },
     {
-      "description": "These images define the shipped glibc ABI, so a bump stays hand-reviewed whatever the update type \u2014 the blast radius is every Linux package. The embedded-ELF check is NOT the manual part: packaging/check-glibc-floor.py runs inside linux.Dockerfile, which CI builds for x86_64 and publish builds for both arches, so a binary needing a symbol above packaging/glibc-floor.txt fails the build (at PR time for x86_64, at release for aarch64). What the human adds is judgement about the toolchain change itself, which no check encodes. The regex versioning confines candidates to upstream's dated tags, so `latest` is never offered as an update. One multi-arch dependency, not one per arch: Quay publishes the per-arch images minutes apart and assembles quay.io/pypa/manylinux_2_28 only once every arch exists, so a bump always moves both arches to the same dated tag. Per-arch pins could not promise that even grouped: a group's minimumGroupSize counts updates without comparing their targets, so a Renovate run between the two publishes opened a branch with the arches on different releases. The other build pins (nfpm, PyInstaller, the bundled CPython) automerge: the tests.yml build job freezes and packages with them on every PR.",
+      "description": "These images define the shipped glibc ABI, so a bump stays hand-reviewed whatever the update type \u2014 the blast radius is every Linux package. The embedded-ELF check is NOT the manual part: packaging/check-glibc-floor.py runs inside linux.Dockerfile, which CI builds for x86_64 and publish builds for both arches, so a binary needing a symbol above packaging/glibc-floor.txt fails the build (at PR time for x86_64, at release for aarch64). What the human adds is judgement about the toolchain change itself, which no check encodes. The regex versioning confines candidates to upstream's dated tags, so `latest` is never offered as an update. One multi-arch dependency, not one per arch: Quay publishes the per-arch images minutes apart and assembles quay.io/pypa/manylinux_2_28 only once every arch exists, so a bump always moves both arches to the same dated tag. Per-arch pins could not promise that even grouped: a group's minimumGroupSize counts updates without comparing their targets, so a Renovate run between the two publishes opened a branch with the arches on different releases. The other build pins (nfpm, PyInstaller, the bundled CPython) enter the merge queue for eligible updates. The tests.yml build job freezes and packages with them on every PR.",
       "matchDatasources": [
         "docker"
       ],

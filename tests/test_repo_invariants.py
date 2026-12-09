@@ -1015,6 +1015,18 @@ def test_the_hacs_job_skips_only_the_check_a_read_only_mirror_cannot_pass() -> N
     )
 
 
+def test_the_hacs_job_skips_merge_queue_pushes() -> None:
+    """The temporary queue ref's commit is unavailable on the GitHub mirror."""
+    workflow = yaml.safe_load(CI.read_text())
+    condition = workflow["jobs"]["hacs"]["if"]
+    assert " ".join(condition.split()) == (
+        "(github.event_name != 'push' || !startsWith(github.ref, 'refs/heads/gitea-mq/')) && "
+        "(github.event_name != 'pull_request' || "
+        "(github.event.pull_request.head.repo.full_name == github.repository && "
+        "github.event.pull_request.flow == 0))"
+    ), condition
+
+
 def test_the_manifest_keys_are_ordered_the_way_hassfest_wants() -> None:
     """domain and name first, everything else alphabetical. Adding a key in the
     wrong place is a hassfest failure in CI, and this says why before it runs."""
@@ -1028,9 +1040,7 @@ def test_the_manifest_keys_are_ordered_the_way_hassfest_wants() -> None:
 
 
 # --- Renovate policy, shared with dreame-valetudo ------------------------------------
-#
-# Both projects automerge patch, minor and digest on green, and both allow a dependency to be held
-# back ONLY when green cannot see the risk. The identical test lives in both repos.
+# Both repositories queue eligible updates using a negated list of dependencies held for review.
 def test_every_renovate_hold_says_what_CI_cannot_reach() -> None:
     """A hold must carry its reason, and the only admissible reason is that green says nothing.
 
@@ -1039,7 +1049,6 @@ def test_every_renovate_hold_says_what_CI_cannot_reach() -> None:
     ban is too strong, because some dependencies are genuinely outside what CI can exercise —
     `bleak` here, `pyusb` in the sibling. No runner has a Bluetooth radio, and the transport is
     faked at the bleak boundary, so a green run is silent about the code that re-points a robot.
-    Automerging on a signal that cannot see the risk is worse than holding.
 
     So: hold if you must, but say what CI cannot reach, in `prBodyNotes`, where the reviewer sees it.
     """
@@ -1122,7 +1131,7 @@ def test_renovate_still_reads_the_pins_after_they_moved() -> None:
 
     Same for `refresh-pins.sh`: it recomputes PYTHON_SHA256, and Renovate runs it as a
     postUpgradeTask on a branch nobody reads. Pointed at the wrong file it would rewrite
-    a checksum that is not there, and a Python bump would automerge green and break every
+    a checksum that is not there, and a Python bump could land via the queue and break every
     later release inside linux.Dockerfile.
     """
     pins = REPO / "packaging" / "release-pins.env"
@@ -1151,15 +1160,33 @@ def test_renovate_still_reads_the_pins_after_they_moved() -> None:
     assert "release-pins.env" in refresh, "refresh-pins.sh is still editing the old location"
 
 
-def test_renovate_automerges_patch_minor_and_digest_on_green() -> None:
-    """The same set as the sibling. CI here is the stronger of the two — two suites at a 99% floor,
-    two strict mypy invocations, a 25-channel install matrix, hassfest — so if green is trustworthy
-    anywhere it is trustworthy here. Runtime deps are floors with no rangeStrategy, so a satisfied
-    `>=` bound never moves and what actually lands is the dev toolchain and pinned action SHAs."""
+def test_renovate_queues_patch_minor_and_digest_except_holds() -> None:
+    """The merge queue tests eligible updates against main. Held dependencies need human review."""
     config = json.loads((REPO / ".renovaterc.json").read_text(encoding="utf-8"))
-    blanket = [r for r in config["packageRules"] if r.get("automerge") is True]
-    assert len(blanket) == 1, "more than one blanket automerge rule"
-    assert sorted(blanket[0]["matchUpdateTypes"]) == ["digest", "minor", "patch"]
+    rules = config["packageRules"]
+    assert config.get("automerge") is not True, "Renovate must delegate merges to the queue"
+    assert all(rule.get("automerge") is not True for rule in rules), (
+        "a Renovate rule enables automerge outside the queue"
+    )
+    queue_rules = [rule for rule in rules if "merge-queue" in rule.get("addLabels", [])]
+    assert len(queue_rules) == 1, "expected exactly one Renovate rule adding merge-queue"
+    queue_rule = queue_rules[0]
+    assert sorted(queue_rule["matchUpdateTypes"]) == ["digest", "minor", "patch"]
+
+    held: set[str] = set()
+    for rule in rules:
+        if rule.get("automerge") is not False:
+            continue
+        names = rule.get("matchDepNames", []) + rule.get("matchPackageNames", [])
+        assert names and all(re.fullmatch(r"[\w@][\w@./:+-]*", name) for name in names), (
+            f"each hold must name its dependencies in matchDepNames or matchPackageNames: {rule}"
+        )
+        held.update(names)
+    assert held, "no held dependencies found"
+    # Disabling automerge on a dependency does not stop another rule from adding the queue label.
+    assert set(queue_rule["matchDepNames"]) == {f"!{dep}" for dep in held}, (
+        "the queue rule must exclude exactly the dependencies held for review"
+    )
 
 
 # --- the public surface, and the one consumer that proves it ------------------------
@@ -1327,44 +1354,6 @@ def test_the_pinned_standard_version_matches_what_is_actually_vendored() -> None
         f"pinned v{pinned}, but the vendored files come from {lock['source_tag']} — "
         "re-vendor from the pinned tag and land both together"
     )
-
-
-def test_every_hold_survives_rule_ordering() -> None:
-    """Renovate applies every matching packageRule in order, and the LAST one to set a field wins.
-
-    So a hold placed ABOVE the broad patch/minor/digest automerge rule is silently undone by it: the
-    config still reads as a hold, review still looks required, and the dependency automerges anyway.
-    Position is not the property, so this resolves the rules the way Renovate does and asserts the
-    value that actually results — for every held dependency, not just the newest one.
-    """
-    rules = json.loads((REPO / ".renovaterc.json").read_text(encoding="utf-8"))["packageRules"]
-
-    def resolved(dep: str, update_type: str) -> object:
-        value: object = None
-        for rule in rules:
-            names = rule.get("matchDepNames") or rule.get("matchPackageNames")
-            if names is not None and dep not in names:
-                continue
-            types = rule.get("matchUpdateTypes")
-            if types is not None and update_type not in types:
-                continue
-            if "automerge" in rule:
-                value = rule["automerge"]
-        return value
-
-    held = sorted({
-        dep
-        for rule in rules
-        if rule.get("automerge") is False
-        for dep in (rule.get("matchDepNames") or rule.get("matchPackageNames") or [])
-    })
-    assert held, "no held dependencies found; this invariant would assert nothing"
-    for dep in held:
-        for update_type in ("patch", "minor", "digest"):
-            assert resolved(dep, update_type) is False, (
-                f"{dep} is written as a hold but resolves to automerge on {update_type}: "
-                "its rule sits above the broad automerge rule, which overrides it"
-            )
 
 
 def test_renovate_never_edits_a_vendored_file() -> None:
@@ -1582,13 +1571,19 @@ def test_ci_can_be_redispatched_without_an_unrelated_commit() -> None:
     )
 
 
-def test_ci_supersedes_itself_and_publishing_never_does() -> None:
-    """The two workflows want opposite concurrency, and getting either backwards is expensive.
+def test_ci_runs_on_merge_queue_pushes() -> None:
+    document = yaml.safe_load(CI.read_text())
+    triggers = document.get("on") or document.get(True) or {}
+    assert "gitea-mq/**" in triggers["push"]["branches"], (
+        "tests.yml must report checks for merge queue candidates"
+    )
 
-    A second push to a branch makes the first CI answer irrelevant, so that run should be cancelled
-    rather than left competing for runners. A publish is the reverse: cancelling one midway leaves a
-    release half-written across three registries, and a group any wider than the tag lets a later
-    tag displace an earlier tag's still-pending publication and leave it assetless.
+
+def test_ci_and_publish_do_not_cancel_in_progress() -> None:
+    """A cancelled CI run can repost failure over a newer green run on the same head.
+
+    Queue pushes need a group per run so each candidate can report its checks. Cancelling a
+    publish leaves a release half-written, and grouping across refs can displace a pending tag.
     """
     def concurrency(name: str) -> dict:
         document = yaml.safe_load((REPO / ".forgejo" / "workflows" / name).read_text())
@@ -1597,8 +1592,13 @@ def test_ci_supersedes_itself_and_publishing_never_does() -> None:
         return value
 
     ci = concurrency("tests.yml")
-    assert "github.ref" in str(ci["group"]), f"tests.yml does not group per ref: {ci['group']}"
-    assert ci.get("cancel-in-progress") is True, "a superseded CI run should not keep a runner"
+    assert ci["group"] == (
+        "${{ github.workflow }}-${{ github.event_name == 'push' && "
+        "startsWith(github.ref, 'refs/heads/gitea-mq/') && github.run_id || github.ref }}"
+    ), f"tests.yml must group queue pushes per run and other events per ref: {ci['group']}"
+    assert ci.get("cancel-in-progress") is False, (
+        "a cancelled CI run can overwrite a newer green status on the same head"
+    )
 
     publish = concurrency("publish.yml")
     # `github.ref`, not `ref_name`: the short name drops refs/heads and refs/tags alike, so a
@@ -1639,7 +1639,7 @@ def test_both_arches_build_from_one_manylinux_pin() -> None:
         if any("manylinux" in name for name in rule.get("matchDepNames", []))
     ]
     assert all(
-        name == "quay.io/pypa/manylinux_2_28"
+        name.removeprefix("!") == "quay.io/pypa/manylinux_2_28"
         for rule in rules for name in rule["matchDepNames"] if "manylinux" in name
     ), "a Renovate rule still names a per-arch manylinux image, which no pin uses any more"
     assert any("regex:" in str(rule.get("versioning", "")) for rule in rules), (
@@ -2447,7 +2447,7 @@ def test_both_release_gates_stamp_every_version_record_including_the_lock() -> N
 def test_release_cutters_serialize_without_sharing_the_tag_publish_queue() -> None:
     """Stable and rc tag creation share one producer slot, so an rc cannot land after the stable it
     was a candidate for. The publish half - one group per exact ref, never cancelled - is pinned by
-    test_ci_supersedes_itself_and_publishing_never_does."""
+    test_ci_and_publish_do_not_cancel_in_progress."""
     for workflow in (RELEASE_WORKFLOW, PRERELEASE):
         text = workflow.read_text()
         assert re.search(

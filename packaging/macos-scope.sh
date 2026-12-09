@@ -15,10 +15,10 @@
 # shape. A Renovate branch is skipped only when EVERY path it changes is on the list below, so a
 # path nobody thought about runs. A new file can cost a macOS run, never hide one.
 #
-# A skipped job still satisfies a required check, which is what lets a Renovate PR merge without
-# waiting on a Mac. That is safe only because merges are merge commits: the SHA that lands on main
-# is new, and main always runs in full. (The release gate, check-forgejo-ci.sh, refuses a run whose
-# jobs were all skipped, and refuses Renovate branches outright.)
+# A skipped job still satisfies a required check on a Renovate PR branch. That is safe only because
+# merges are merge commits: the merge queue's gitea-mq/** push and main always run both legs in
+# full. (The release gate, check-forgejo-ci.sh, refuses a run whose jobs were all skipped, and
+# refuses Renovate branches outright.)
 set -euo pipefail
 
 ref="${1:?usage: macos-scope.sh <ref> [base]}"
