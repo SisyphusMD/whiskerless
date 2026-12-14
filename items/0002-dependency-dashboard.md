@@ -10,7 +10,8 @@ This issue lists Renovate updates and detected dependencies. Read the [Dependenc
 The following updates have all been created. To force a retry/rebase of any, click on a checkbox below.
 
  - [ ] <!-- rebase-branch=renovate/quay.io-pypa-manylinux_2_28-2026.11.x -->[chore(deps): update quay.io/pypa/manylinux_2_28 docker tag to v2026.11.27-1](pulls/244)
- - [ ] <!-- rebase-branch=renovate/quay.io-pypa-manylinux_2_28-2026.x -->[chore(deps): update quay.io/pypa/manylinux_2_28 docker tag to v2026.12.03-1](pulls/274)
+ - [ ] <!-- rebase-branch=renovate/ruff-0.17.x -->[fix(deps): update dependency ruff to v0.17.7](pulls/291)
+ - [ ] <!-- rebase-branch=renovate/quay.io-pypa-manylinux_2_28-2026.x -->[chore(deps): update quay.io/pypa/manylinux_2_28 docker tag to v2026.12.11-1](pulls/274)
  - [ ] <!-- rebase-all-open-prs -->**Click on this checkbox to rebase all open PRs at once**
 
 ## Detected Dependencies
@@ -47,22 +48,18 @@ The following updates have all been created. To force a retry/rebase of any, cli
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
- - `python 3.15.2`
- - `python 3.15.2`
+ - `python 3.15.3`
+ - `python 3.15.3`
 
 </details>
 
-<details><summary>.forgejo/workflows/prerelease.yml (27)</summary>
+<details><summary>.forgejo/workflows/prerelease.yml (19)</summary>
 
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
- - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
- - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
- - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
- - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
@@ -71,16 +68,12 @@ The following updates have all been created. To force a retry/rebase of any, cli
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
- - `python 3.15.2`
- - `python 3.15.2`
- - `python 3.11.0`
- - `python 3.11.0`
- - `python 3.11.0`
- - `python 3.11.0`
+ - `python 3.15.3`
+ - `python 3.15.3`
  - `python 3.13.18`
  - `python 3.13.18`
- - `python 3.15.2`
- - `python 3.15.2`
+ - `python 3.15.3`
+ - `python 3.15.3`
 
 </details>
 
@@ -117,14 +110,14 @@ The following updates have all been created. To force a retry/rebase of any, cli
  - `https://code.forgejo.org/forgejo/upload-artifact v5@cb8afe72b42edc798abfb8fcb556cf660d894245`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
- - `python 3.15.2`
- - `python 3.15.2`
- - `python 3.15.2`
- - `python 3.15.2`
- - `python 3.15.2`
- - `python 3.15.2`
- - `python 3.15.2`
- - `python 3.15.2`
+ - `python 3.15.3`
+ - `python 3.15.3`
+ - `python 3.15.3`
+ - `python 3.15.3`
+ - `python 3.15.3`
+ - `python 3.15.3`
+ - `python 3.15.3`
+ - `python 3.15.3`
 
 </details>
 
@@ -163,12 +156,12 @@ The following updates have all been created. To force a retry/rebase of any, cli
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
- - `python 3.15.2`
- - `python 3.15.2`
+ - `python 3.15.3`
+ - `python 3.15.3`
  - `python 3.13.18`
  - `python 3.13.18`
- - `python 3.15.2`
- - `python 3.15.2`
+ - `python 3.15.3`
+ - `python 3.15.3`
 
 </details>
 
@@ -185,25 +178,21 @@ The following updates have all been created. To force a retry/rebase of any, cli
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `https://code.forgejo.org/forgejo/upload-artifact v5@cb8afe72b42edc798abfb8fcb556cf660d894245`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
- - `python 3.15.2`
- - `python 3.15.2`
+ - `python 3.15.3`
+ - `python 3.15.3`
 
 </details>
 
-<details><summary>.forgejo/workflows/tests.yml (37)</summary>
+<details><summary>.forgejo/workflows/tests.yml (29)</summary>
 
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
- - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
- - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
- - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
- - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
@@ -215,20 +204,16 @@ The following updates have all been created. To force a retry/rebase of any, cli
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`
  - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`
- - `python 3.15.2`
- - `python 3.15.2`
- - `python 3.11.0`
- - `python 3.11.0`
- - `python 3.15.2`
- - `python 3.15.2`
- - `python 3.11.0`
- - `python 3.11.0`
+ - `python 3.15.3`
+ - `python 3.15.3`
+ - `python 3.15.3`
+ - `python 3.15.3`
  - `python 3.13.18`
  - `python 3.13.18`
- - `python 3.15.2`
- - `python 3.15.2`
- - `python 3.15.2`
- - `python 3.15.2`
+ - `python 3.15.3`
+ - `python 3.15.3`
+ - `python 3.15.3`
+ - `python 3.15.3`
 
 </details>
 
@@ -255,19 +240,19 @@ The following updates have all been created. To force a retry/rebase of any, cli
  - `pytest-asyncio ==1.5.0`
  - `pytest-cov ==7.1.0`
  - `pyyaml ==6.0.4`
- - `ruff ==0.17.6`
+ - `ruff ==0.17.6` → [Updates: `==0.17.7`]
  - `pytest-cov >=5.0`
  - `syrupy >=4.0`
  - `aiohasupervisor ==0.11.0`
  - `pytest-cov >=5.0`
- - `pytest-homeassistant ==2026.12.0`
+ - `pytest-homeassistant ==2026.12.2`
 
 </details>
 
 </blockquote>
 </details>
 
-<details><summary>regex (9)</summary>
+<details><summary>regex (10)</summary>
 <blockquote>
 
 <details><summary>.forgejo/workflows/bottles.yml (1)</summary>
@@ -278,8 +263,8 @@ The following updates have all been created. To force a retry/rebase of any, cli
 
 <details><summary>.forgejo/workflows/release-macos.yml (3)</summary>
 
- - `python/cpython 3.15.2`
- - `python/cpython 3.15.2`
+ - `python/cpython 3.15.3`
+ - `python/cpython 3.15.3`
  - `pyinstaller 6.22.3`
 
 </details>
@@ -294,8 +279,8 @@ The following updates have all been created. To force a retry/rebase of any, cli
  - `fedora-44-current 44@sha256:15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e`
  - `rocky-8-compat 8@sha256:e8a49c5403b687db05d4d67333fa45808fbe74f36e683cec7abb1f7d0f2338c6`
  - `rocky-10-current 10@sha256:d24beedc58f79b9e0e9289fedaa4fcbcbe692b1438883a86f177fd7c51053ca8`
- - `opensuse-leap-16-current 16.0@sha256:a4115e2f5aea9712a7c73974fd94000a034fc3051ef29b5f7722fbf04070dd9d`
- - `ghcr.io/home-assistant/hassfest latest@sha256:fde7847abc1fcbd73ca89b69b11b2d0335111fd001d6e5c03770d4a098ebd761`
+ - `opensuse-leap-16-current 16.0@sha256:d6beaafc1474b65014958cc519a5cecaa4807e7c392cd147a7884375e6d29fff`
+ - `ghcr.io/home-assistant/hassfest latest@sha256:21979164a54e845adcc8e9683fa8c58c88e5ded5ea2d9ae47c64e92c8fa041f5`
  - `ghcr.io/hacs/action main@sha256:cd00fe11ceb74bd469c8511c32d37020c6bb42542d42d37a75be0878c28912a1`
 
 </details>
@@ -317,7 +302,7 @@ The following updates have all been created. To force a retry/rebase of any, cli
  - `fedora-44-current 44@sha256:15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e`
  - `fedora-43-compat 43@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5`
  - `homebrew/brew latest@sha256:b0072bfdebf5934ae24b93b44a1928a88057399b3283ffa0177bb86084fdedfd`
- - `opensuse-leap-16-current 16.0@sha256:a4115e2f5aea9712a7c73974fd94000a034fc3051ef29b5f7722fbf04070dd9d`
+ - `opensuse-leap-16-current 16.0@sha256:d6beaafc1474b65014958cc519a5cecaa4807e7c392cd147a7884375e6d29fff`
  - `opensuse-leap-15.6-compat 15.6@sha256:79be7751205ea84559990fb76b1bec71e38d6fad41c70a4f6c921b803b58f421`
 
 </details>
@@ -336,8 +321,8 @@ The following updates have all been created. To force a retry/rebase of any, cli
 
 <details><summary>packaging/release-pins.env (3)</summary>
 
- - `quay.io/pypa/manylinux_2_28 2026.11.14-1@sha256:834a11a02642a46e580b62f25f5b04588355092c8677eaf0393e3ea1997001a3` → [Updates: `2026.11.27-1`, `2026.12.03-1`]
- - `goreleaser/nfpm v2.49.0@sha256:9ea46a59c4d055ef7071b22f3520b53e8dad98e18043b2f881b53bd7ffec634e`
+ - `quay.io/pypa/manylinux_2_28 2026.11.14-1@sha256:834a11a02642a46e580b62f25f5b04588355092c8677eaf0393e3ea1997001a3` → [Updates: `2026.11.27-1`, `2026.12.11-1`]
+ - `goreleaser/nfpm v2.49.2@sha256:e99e1949b642d2062086ad5d26e83259ff063ee5e05d7dfec2d031af6d3e9c61`
  - `debian-13-current 13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0`
 
 </details>
@@ -345,8 +330,14 @@ The following updates have all been created. To force a retry/rebase of any, cli
 <details><summary>packaging/release-pins.env (3)</summary>
 
  - `pyinstaller 6.22.3`
- - `python/cpython 3.15.2`
- - `SisyphusMD/project-rules 0.3.1`
+ - `python/cpython 3.15.3`
+ - `SisyphusMD/project-rules 0.3.2`
+
+</details>
+
+<details><summary>packaging/run-in-floor.sh (1)</summary>
+
+ - `python 3.11.0@sha256:55101c8373de5311b0ece8746251882ddb0bb394588c93d2477b88852ad00e72`
 
 </details>
 

@@ -1,4 +1,4 @@
-# #274 chore(deps): update quay.io/pypa/manylinux_2_28 docker tag to v2026.12.03-1
+# #274 chore(deps): update quay.io/pypa/manylinux_2_28 docker tag to v2026.12.11-1
 
 - Kind: pull, state: open, by renovate, created 2026-12-01T22:12:29-08:00
 - Labels: none; milestone: none
@@ -8,7 +8,7 @@ This PR contains the following updates:
 
 | Package | Update | Change |
 |---|---|---|
-| quay.io/pypa/manylinux_2_28 | minor | `2026.11.14-1` → `2026.12.03-1` |
+| quay.io/pypa/manylinux_2_28 | minor | `2026.11.14-1` → `2026.12.11-1` |
 
 Held for hand review: the glibc floor check runs in CI, but no check encodes judgement about the toolchain change itself.
 
@@ -38,17 +38,15 @@ Held for hand review: the glibc floor check runs in CI, but no check encodes jud
 Refs #211: standing issue for dependency updates.
 
 No tests: dependency pins and their generated files are checked by the existing build and test jobs.
-<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMS4yIiwidXBkYXRlZEluVmVyIjoiNDUuMTQuMSIsInRhcmdldEJyYW5jaCI6Im1haW4iLCJsYWJlbHMiOlsibWlub3ItdXBkYXRlIl19-->
+<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMS4yIiwibGFiZWxzIjpbIm1pbm9yLXVwZGF0ZSJdLCJ0YXJnZXRCcmFuY2giOiJtYWluIiwidXBkYXRlZEluVmVyIjoiNDUuMzAuMSJ9-->
 
 
 ## forgejo-actions, 2026-12-01T22:13:10-08:00
 
 <!-- ai-review -->
-**AI review** of `c3f68e5a2d`: Routine Renovate dependency update bumping the manylinux_2_28 Docker image tag and digest in packaging/release-pins.env. The diff is minimal, references the standing issue #211, and the 'No tests' justification is valid for a pin update covered by existing CI.
+**AI review** of `a10c3b7fdc`: Clean Renovate dependency bump of the manylinux_2_28 Docker image (tag + digest updated together, single line, correct issue linkage to the standing #211). No problems found.
 
 No findings.
-(The model's first answer was rejected (no JSON object in the model's answer); this is its second, with any finding the first had that it left out.)
-
 
 Disagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.
 <!-- ai-review-state W10= -->

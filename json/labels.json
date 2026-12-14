@@ -1,5 +1,25 @@
 [
  {
+  "color": "00aa00",
+  "description": "Queue this PR: gitea-mq tests it merged onto main and merges it",
+  "name": "merge-queue"
+ },
+ {
+  "color": "0e8a16",
+  "description": "",
+  "name": "mq/merging"
+ },
+ {
+  "color": "0e8a16",
+  "description": "",
+  "name": "mq/testing"
+ },
+ {
+  "color": "0e8a16",
+  "description": "",
+  "name": "mq/waiting"
+ },
+ {
   "color": "ededed",
   "description": "Idea, not scheduled",
   "name": "roadmap"

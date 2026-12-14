@@ -277,9 +277,26 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 271 | pull | closed | [chore(deps): update ghcr.io/hacs/action:main docker digest to cd00fe1](items/0271-chore-deps-update-ghcr-io-hacs-action-main-docker-digest-to-.md) |
 | 272 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 257de4d](items/0272-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 273 | pull | closed | [chore(deps): update ubuntu-26.04-current:26.04 docker digest to 2431ef4](items/0273-chore-deps-update-ubuntu-26-04-current-26-04-docker-digest-t.md) |
-| 274 | pull | open | [chore(deps): update quay.io/pypa/manylinux_2_28 docker tag to v2026.12.03-1](items/0274-chore-deps-update-quay-io-pypa-manylinux-2-28-docker-tag-to-.md) |
+| 274 | pull | open | [chore(deps): update quay.io/pypa/manylinux_2_28 docker tag to v2026.12.11-1](items/0274-chore-deps-update-quay-io-pypa-manylinux-2-28-docker-tag-to-.md) |
 | 275 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 82cc3e9](items/0275-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 276 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 75a1803](items/0276-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 277 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to fde7847](items/0277-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 278 | pull | closed | [fix(deps): update dependency pytest-homeassistant to v2026.12.0](items/0278-fix-deps-update-dependency-pytest-homeassistant-to-v2026-12-.md) |
 | 279 | pull | closed | [chore(deps): update ubuntu-26.04-current:26.04 docker digest to a8417de](items/0279-chore-deps-update-ubuntu-26-04-current-26-04-docker-digest-t.md) |
+| 280 | pull | closed | [chore(deps): update opensuse-leap-16-current:16.0 docker digest to d6beaaf](items/0280-chore-deps-update-opensuse-leap-16-current-16-0-docker-diges.md) |
+| 281 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to d39db55](items/0281-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
+| 282 | pull | closed | [fix(deps): update dependency pytest-homeassistant to v2026.12.1](items/0282-fix-deps-update-dependency-pytest-homeassistant-to-v2026-12-.md) |
+| 283 | pull | closed | [ci: queue PR check runs instead of cancelling them](items/0283-ci-queue-pr-check-runs-instead-of-cancelling-them.md) |
+| 284 | issue | closed | [CI red: setup-python lacks 3.11.0 on Ubuntu 26.04, ShellCheck 0.12.0 SC2337/SC2336, stale ci.yml](items/0284-ci-red-setup-python-lacks-3-11-0-on-ubuntu-26-04-shellcheck-.md) |
+| 285 | pull | closed | [fix(ci): install the Python floor with uv and fix ShellCheck 0.12.0 findings](items/0285-fix-ci-install-the-python-floor-with-uv-and-fix-shellcheck-0.md) |
+| 286 | issue | closed | [Run the PR checks on merge-queue branches](items/0286-run-the-pr-checks-on-merge-queue-branches.md) |
+| 287 | pull | closed | [ci: run the PR checks on gitea-mq merge branches (merge queue step 1)](items/0287-ci-run-the-pr-checks-on-gitea-mq-merge-branches-merge-queue-.md) |
+| 288 | issue | closed | [Merge through the merge queue](items/0288-merge-through-the-merge-queue.md) |
+| 289 | pull | closed | [docs: say pull requests merge through the merge queue](items/0289-docs-say-pull-requests-merge-through-the-merge-queue.md) |
+| 290 | pull | closed | [chore(deps): update goreleaser/nfpm docker tag to v2.49.1](items/0290-chore-deps-update-goreleaser-nfpm-docker-tag-to-v2-49-1.md) |
+| 291 | pull | open | [fix(deps): update dependency ruff to v0.17.7](items/0291-fix-deps-update-dependency-ruff-to-v0-17-7.md) |
+| 292 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 2197916](items/0292-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
+| 293 | pull | closed | [fix(deps): update dependency pytest-homeassistant to v2026.12.2](items/0293-fix-deps-update-dependency-pytest-homeassistant-to-v2026-12-.md) |
+| 294 | pull | closed | [chore(deps): update dependency python/cpython to v3.15.3](items/0294-chore-deps-update-dependency-python-cpython-to-v3-15-3.md) |
+| 295 | pull | closed | [chore(deps): update dependency python to v3.15.3](items/0295-chore-deps-update-dependency-python-to-v3-15-3.md) |
+| 296 | pull | closed | [chore(deps): update goreleaser/nfpm docker tag to v2.49.2](items/0296-chore-deps-update-goreleaser-nfpm-docker-tag-to-v2-49-2.md) |

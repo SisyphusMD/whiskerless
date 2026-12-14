@@ -2,7 +2,7 @@
 
 - Kind: pull, state: closed, by renovate, created 2026-10-22T12:12:33-07:00
 - Labels: none; milestone: none
-- refs/pull/134/head -> main, merged: True
+- renovate/ruff-0.17.x -> main, merged: True
 
 This PR contains the following updates:
 
