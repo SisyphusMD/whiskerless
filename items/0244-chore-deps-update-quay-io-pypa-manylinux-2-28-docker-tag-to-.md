@@ -44,7 +44,7 @@ No tests: dependency pins and their generated files are checked by the existing 
 ## forgejo-actions, 2026-11-20T23:09:02-08:00
 
 <!-- ai-review -->
-**AI review** of `457c336159`: The PR is a single Renovate dependency pin update for the manylinux image, with the digest updated alongside the tag. No correctness, security, data-loss, or test gaps are apparent beyond the previously withdrawn issue-link concern.
+**AI review** of `a9ed89e9cb`: This is a scoped Renovate pin update for the manylinux image, with both tag and digest changed together. I see no blocking correctness, security, or process issues.
 
 ### Withdrawn
 

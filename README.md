@@ -300,3 +300,5 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 294 | pull | closed | [chore(deps): update dependency python/cpython to v3.15.3](items/0294-chore-deps-update-dependency-python-cpython-to-v3-15-3.md) |
 | 295 | pull | closed | [chore(deps): update dependency python to v3.15.3](items/0295-chore-deps-update-dependency-python-to-v3-15-3.md) |
 | 296 | pull | closed | [chore(deps): update goreleaser/nfpm docker tag to v2.49.2](items/0296-chore-deps-update-goreleaser-nfpm-docker-tag-to-v2-49-2.md) |
+| 297 | pull | closed | [fix(deps): update dependency pyyaml to v6.0.5](items/0297-fix-deps-update-dependency-pyyaml-to-v6-0-5.md) |
+| 298 | pull | closed | [chore(deps): update opensuse-leap-16-current:16.0 docker digest to 4aabe81](items/0298-chore-deps-update-opensuse-leap-16-current-16-0-docker-diges.md) |

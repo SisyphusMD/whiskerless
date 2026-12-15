@@ -359,7 +359,7 @@ No tests: dependency pins and their generated files are checked by the existing 
 ## forgejo-actions, 2026-12-10T09:16:18-08:00
 
 <!-- ai-review -->
-**AI review** of `978f8a3eee`: Clean Renovate patch bump of ruff from 0.17.6 to 0.17.7, properly linked to the standing dependency-update issue #211, with a valid 'No tests' justification and correct merge-queue/patch-update labels. No issues found.
+**AI review** of `dc95bf8fe1`: Clean Renovate patch bump of ruff from 0.17.6 to 0.17.7 in pyproject.toml. Single-line change, correctly scoped to the standing dependency-update issue #211, with adequate justification for no new tests (CI exercises the linter). No issues found.
 
 No findings.
 

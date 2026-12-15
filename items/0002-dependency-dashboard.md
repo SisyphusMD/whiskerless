@@ -239,7 +239,7 @@ The following updates have all been created. To force a retry/rebase of any, cli
  - `pytest ==9.2.0`
  - `pytest-asyncio ==1.5.0`
  - `pytest-cov ==7.1.0`
- - `pyyaml ==6.0.4`
+ - `pyyaml ==6.0.5`
  - `ruff ==0.17.6` → [Updates: `==0.17.7`]
  - `pytest-cov >=5.0`
  - `syrupy >=4.0`
@@ -279,7 +279,7 @@ The following updates have all been created. To force a retry/rebase of any, cli
  - `fedora-44-current 44@sha256:15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e`
  - `rocky-8-compat 8@sha256:e8a49c5403b687db05d4d67333fa45808fbe74f36e683cec7abb1f7d0f2338c6`
  - `rocky-10-current 10@sha256:d24beedc58f79b9e0e9289fedaa4fcbcbe692b1438883a86f177fd7c51053ca8`
- - `opensuse-leap-16-current 16.0@sha256:d6beaafc1474b65014958cc519a5cecaa4807e7c392cd147a7884375e6d29fff`
+ - `opensuse-leap-16-current 16.0@sha256:4aabe81160354b70500ec91944ae99f8cbc6686a1846b58691e10995baeda9f8`
  - `ghcr.io/home-assistant/hassfest latest@sha256:21979164a54e845adcc8e9683fa8c58c88e5ded5ea2d9ae47c64e92c8fa041f5`
  - `ghcr.io/hacs/action main@sha256:cd00fe11ceb74bd469c8511c32d37020c6bb42542d42d37a75be0878c28912a1`
 
@@ -302,7 +302,7 @@ The following updates have all been created. To force a retry/rebase of any, cli
  - `fedora-44-current 44@sha256:15da97ed9aa94dd3d92c3925eb89520f6c80e07ea7ee24cba848d1f8b6912b3e`
  - `fedora-43-compat 43@sha256:f01112b9a1f1d0504ad962d9adfa401425033f8ab067e0a821904ebdde5b8ca5`
  - `homebrew/brew latest@sha256:b0072bfdebf5934ae24b93b44a1928a88057399b3283ffa0177bb86084fdedfd`
- - `opensuse-leap-16-current 16.0@sha256:d6beaafc1474b65014958cc519a5cecaa4807e7c392cd147a7884375e6d29fff`
+ - `opensuse-leap-16-current 16.0@sha256:4aabe81160354b70500ec91944ae99f8cbc6686a1846b58691e10995baeda9f8`
  - `opensuse-leap-15.6-compat 15.6@sha256:79be7751205ea84559990fb76b1bec71e38d6fad41c70a4f6c921b803b58f421`
 
 </details>
