@@ -44,7 +44,7 @@ No tests: dependency pins and their generated files are checked by the existing 
 ## forgejo-actions, 2026-12-01T22:13:10-08:00
 
 <!-- ai-review -->
-**AI review** of `f494a1155d`: Clean Renovate dependency bump of the manylinux_2_28 Docker image (tag + digest updated in lockstep, single line, comment preserved). No correctness, security, or process issues found.
+**AI review** of `d849450463`: Clean Renovate dependency bump of the manylinux_2_28 Docker image (tag + digest), one line, properly linked to the standing issue #211, with a valid `No tests:` justification since existing build/test jobs exercise the image.
 
 No findings.
 

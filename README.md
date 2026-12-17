@@ -294,7 +294,7 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 288 | issue | closed | [Merge through the merge queue](items/0288-merge-through-the-merge-queue.md) |
 | 289 | pull | closed | [docs: say pull requests merge through the merge queue](items/0289-docs-say-pull-requests-merge-through-the-merge-queue.md) |
 | 290 | pull | closed | [chore(deps): update goreleaser/nfpm docker tag to v2.49.1](items/0290-chore-deps-update-goreleaser-nfpm-docker-tag-to-v2-49-1.md) |
-| 291 | pull | open | [fix(deps): update dependency ruff to v0.17.7](items/0291-fix-deps-update-dependency-ruff-to-v0-17-7.md) |
+| 291 | pull | closed | [fix(deps): update dependency ruff to v0.17.7](items/0291-fix-deps-update-dependency-ruff-to-v0-17-7.md) |
 | 292 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 2197916](items/0292-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 293 | pull | closed | [fix(deps): update dependency pytest-homeassistant to v2026.12.2](items/0293-fix-deps-update-dependency-pytest-homeassistant-to-v2026-12-.md) |
 | 294 | pull | closed | [chore(deps): update dependency python/cpython to v3.15.3](items/0294-chore-deps-update-dependency-python-cpython-to-v3-15-3.md) |
@@ -302,3 +302,9 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 296 | pull | closed | [chore(deps): update goreleaser/nfpm docker tag to v2.49.2](items/0296-chore-deps-update-goreleaser-nfpm-docker-tag-to-v2-49-2.md) |
 | 297 | pull | closed | [fix(deps): update dependency pyyaml to v6.0.5](items/0297-fix-deps-update-dependency-pyyaml-to-v6-0-5.md) |
 | 298 | pull | closed | [chore(deps): update opensuse-leap-16-current:16.0 docker digest to 4aabe81](items/0298-chore-deps-update-opensuse-leap-16-current-16-0-docker-diges.md) |
+| 299 | issue | closed | [Ruff 0.17.7 reads the integration's library import as a self-import](items/0299-ruff-0-17-7-reads-the-integration-s-library-import-as-a-self.md) |
+| 300 | pull | closed | [fix(lint): name custom_components as a namespace package](items/0300-fix-lint-name-custom-components-as-a-namespace-package.md) |
+| 301 | pull | closed | [chore(deps): update ubuntu-22.04-compat:22.04 docker digest to a0b7167](items/0301-chore-deps-update-ubuntu-22-04-compat-22-04-docker-digest-to.md) |
+| 302 | pull | closed | [chore(deps): update ubuntu-22.04-compat:22.04 docker digest to bac26e1](items/0302-chore-deps-update-ubuntu-22-04-compat-22-04-docker-digest-to.md) |
+| 303 | pull | closed | [chore(deps): update ubuntu-22.04-compat:22.04 docker digest to f8094bc](items/0303-chore-deps-update-ubuntu-22-04-compat-22-04-docker-digest-to.md) |
+| 304 | pull | open | [fix(deps): update dependency mypy to v2.5.0](items/0304-fix-deps-update-dependency-mypy-to-v2-5-0.md) |

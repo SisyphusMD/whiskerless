@@ -2,7 +2,7 @@
 
 - Kind: pull, state: closed, by renovate, created 2026-10-01T14:10:14-07:00
 - Labels: none; milestone: none
-- refs/pull/111/head -> main, merged: True
+- renovate/mypy-2.x -> main, merged: True
 
 This PR contains the following updates:
 
