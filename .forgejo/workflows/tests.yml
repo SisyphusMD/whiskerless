@@ -411,7 +411,7 @@ jobs:
           # renovate: datasource=docker depName=debian-12-compat packageName=debian
           DEBIAN_FLOOR_IMAGE="debian:12-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c"
           # renovate: datasource=docker depName=debian-13-current packageName=debian
-          DEBIAN_CURRENT_IMAGE="debian:13-slim@sha256:353279db7fe205451ab3aaf24621c31ce51c344b72fc8a1e9e8003dc03833747"
+          DEBIAN_CURRENT_IMAGE="debian:13-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979"
           # renovate: datasource=docker depName=ubuntu-22.04-compat packageName=ubuntu
           UBUNTU_FLOOR_IMAGE="ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f"
           # renovate: datasource=docker depName=ubuntu-26.04-current packageName=ubuntu
