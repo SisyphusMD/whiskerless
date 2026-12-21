@@ -277,7 +277,7 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 271 | pull | closed | [chore(deps): update ghcr.io/hacs/action:main docker digest to cd00fe1](items/0271-chore-deps-update-ghcr-io-hacs-action-main-docker-digest-to-.md) |
 | 272 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 257de4d](items/0272-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 273 | pull | closed | [chore(deps): update ubuntu-26.04-current:26.04 docker digest to 2431ef4](items/0273-chore-deps-update-ubuntu-26-04-current-26-04-docker-digest-t.md) |
-| 274 | pull | open | [chore(deps): update quay.io/pypa/manylinux_2_28 docker tag to v2026.12.11-1](items/0274-chore-deps-update-quay-io-pypa-manylinux-2-28-docker-tag-to-.md) |
+| 274 | pull | open | [chore(deps): update quay.io/pypa/manylinux_2_28 docker tag to v2026.12.19-1](items/0274-chore-deps-update-quay-io-pypa-manylinux-2-28-docker-tag-to-.md) |
 | 275 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 82cc3e9](items/0275-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 276 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 75a1803](items/0276-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 277 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to fde7847](items/0277-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
@@ -307,4 +307,10 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 301 | pull | closed | [chore(deps): update ubuntu-22.04-compat:22.04 docker digest to a0b7167](items/0301-chore-deps-update-ubuntu-22-04-compat-22-04-docker-digest-to.md) |
 | 302 | pull | closed | [chore(deps): update ubuntu-22.04-compat:22.04 docker digest to bac26e1](items/0302-chore-deps-update-ubuntu-22-04-compat-22-04-docker-digest-to.md) |
 | 303 | pull | closed | [chore(deps): update ubuntu-22.04-compat:22.04 docker digest to f8094bc](items/0303-chore-deps-update-ubuntu-22-04-compat-22-04-docker-digest-to.md) |
-| 304 | pull | open | [fix(deps): update dependency mypy to v2.5.0](items/0304-fix-deps-update-dependency-mypy-to-v2-5-0.md) |
+| 304 | pull | closed | [fix(deps): update dependency mypy to v2.5.0](items/0304-fix-deps-update-dependency-mypy-to-v2-5-0.md) |
+| 305 | pull | closed | [fix(deps): update dependency ruff to v0.17.8](items/0305-fix-deps-update-dependency-ruff-to-v0-17-8.md) |
+| 306 | pull | closed | [chore(deps): update debian-12-compat:12-slim docker digest to 8fc2319](items/0306-chore-deps-update-debian-12-compat-12-slim-docker-digest-to-.md) |
+| 307 | pull | closed | [chore(deps): update debian-13-current:13-slim docker digest to 353279d](items/0307-chore-deps-update-debian-13-current-13-slim-docker-digest-to.md) |
+| 308 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 26397c9](items/0308-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
+| 309 | pull | closed | [fix(deps): update dependency pytest-homeassistant to v2026.12.3](items/0309-fix-deps-update-dependency-pytest-homeassistant-to-v2026-12-.md) |
+| 310 | pull | closed | [chore(deps): update debian-13-current:13-slim docker digest to faa19aa](items/0310-chore-deps-update-debian-13-current-13-slim-docker-digest-to.md) |

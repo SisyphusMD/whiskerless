@@ -1,8 +1,8 @@
 # #304 fix(deps): update dependency mypy to v2.5.0
 
-- Kind: pull, state: open, by renovate, created 2026-12-16T08:22:13-08:00
-- Labels: merge-queue, mq/waiting; milestone: none
-- renovate/mypy-2.x -> main, merged: False
+- Kind: pull, state: closed, by renovate, created 2026-12-16T08:22:13-08:00
+- Labels: merge-queue; milestone: none
+- refs/pull/304/head -> main, merged: True
 
 This PR contains the following updates:
 
@@ -55,7 +55,7 @@ No tests: dependency pins and their generated files are checked by the existing 
 ## forgejo-actions, 2026-12-16T08:22:39-08:00
 
 <!-- ai-review -->
-**AI review** of `caea401c3f`: Straightforward Renovate minor-version bump of mypy (2.4.1 → 2.5.0) in the dev extra. Single-line diff, correct issue reference (#211 standing issue), appropriate 'No tests' justification, and existing CI will validate the new type-checker against the full suite.
+**AI review** of `c130249498`: The PR is a standard Renovate dependency bump for mypy. The diff is minimal, correctly scoped, and the 'No tests' justification is valid for a dependency pin update.
 
 No findings.
 
