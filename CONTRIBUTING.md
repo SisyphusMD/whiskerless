@@ -288,7 +288,8 @@ waits for the seven `CI` contexts (reported as `(push)`) and both macOS contexts
 
 The `CI` jobs use the self-hosted `ubuntu-latest` runner, with Docker and Buildx
 for the packaging checks. The `macos-15-vm` and `macos-27-vm` runners need Homebrew.
-Renovate adds `merge-queue` to eligible patch, minor and digest updates. Major
+Renovate adds `merge-queue` to eligible patch, minor and digest updates, and rebases
+them when `main` moves, so a check that `main` has since fixed runs again. Major
 updates and dependencies held for review need a maintainer to queue them.
 
 ## Break-glass

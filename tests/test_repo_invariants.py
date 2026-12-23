@@ -1172,6 +1172,11 @@ def test_renovate_queues_patch_minor_and_digest_except_holds() -> None:
     assert len(queue_rules) == 1, "expected exactly one Renovate rule adding merge-queue"
     queue_rule = queue_rules[0]
     assert sorted(queue_rule["matchUpdateTypes"]) == ["digest", "minor", "patch"]
+    # The queue takes a PR only once its own checks are green. With automerge off, Renovate's
+    # default rebases on conflict only, so a PR red for a fault main has since fixed stays red.
+    assert queue_rule.get("rebaseWhen") == "behind-base-branch", (
+        "a queued update must be rebuilt when main moves, or a stale red check holds it forever"
+    )
 
     held: set[str] = set()
     for rule in rules:
