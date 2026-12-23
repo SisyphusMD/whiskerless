@@ -3134,3 +3134,31 @@ def test_signing_sets_its_keychain_in_every_job() -> None:
     assert 'security default-keychain -d user -s "$KEYCHAIN"' in text
     assert 'security delete-keychain "$KEYCHAIN"' in text, "the identities outlive the job"
 
+
+def test_every_newest_core_install_holds_cores_bluetooth_pins() -> None:
+    """The newest-Core leg installs the Bluetooth stack that Core release shipped with.
+
+    The harness pins Core, but not the Bluetooth libraries Core's autouse fixtures patch.
+    Unconstrained, pip took a habluetooth without `util.recover_adapter`, and every integration test
+    errored at setup on every PR at once (casa/cases#358). Constraining to Core's whole file is no
+    answer: it pins grpcio to a release with no wheel for this Python, and compiling it killed the
+    job. The release gates install the same extra, so they hold the same pins.
+    """
+    installs = 0
+    for path in sorted((REPO / ".forgejo" / "workflows").glob("*.yml")):
+        for name, job in (yaml.safe_load(path.read_text(encoding="utf-8")).get("jobs") or {}).items():
+            for step in job.get("steps") or []:
+                run = str(step.get("run", ""))
+                if '".[test-ha-current]"' not in run:
+                    continue
+                installs += 1
+                where = f"{path.name}:{name}"
+                assert "package_constraints.txt" in run, f"{where} ignores the pins Core shipped with"
+                assert "grep '^habluetooth==' \"$bluetooth_pins\"" in run, (
+                    f"{where} does not prove that Core's habluetooth pin was found"
+                )
+                last = [line for line in run.splitlines() if "pip install" in line][-1]
+                assert last.endswith('--constraint "$bluetooth_pins"'), (
+                    f"{where} does not finish by installing under Core's Bluetooth pins"
+                )
+    assert installs >= 3, "the newest-Core installs moved; update this guard"

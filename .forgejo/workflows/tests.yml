@@ -284,6 +284,15 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[test-ha-current]"
+          # The harness pins Core but not the Bluetooth libraries Core's own fixtures patch, so pip
+          # took a habluetooth without util.recover_adapter and every test errored at setup. Hold that
+          # stack to the pins this Core shipped with. Only that stack: the whole file also pins
+          # grpcio and cffi releases with no wheel for this Python, and compiling grpcio kills the job.
+          core_pins="$(python -c 'import pathlib, homeassistant; print(pathlib.Path(homeassistant.__file__).with_name("package_constraints.txt"))')"
+          bluetooth_pins="$(mktemp)"
+          grep -E '^(bleak|bluetooth|dbus-fast|habluetooth)[a-z-]*==' "$core_pins" > "$bluetooth_pins"
+          grep '^habluetooth==' "$bluetooth_pins"
+          python -m pip install -e ".[test-ha-current]" --constraint "$bluetooth_pins"
       # No mypy here: Core 2026.11 types a config flow's schema as its own validator, which the
       # voluptuous schemas every integration still passes do not satisfy. The 3.13 leg type-checks.
       - name: Pytest (integration, newest Core)

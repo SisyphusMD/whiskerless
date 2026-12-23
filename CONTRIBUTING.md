@@ -54,6 +54,12 @@ needs Python 3.14 and Home Assistant's own harness:
 ```bash
 uv venv --python 3.14 .venv-ha-current
 VIRTUAL_ENV=.venv-ha-current uv pip install -e '.[test-ha-current]'
+# Hold the Bluetooth libraries Core's fixtures patch to the pins this Core shipped with, as CI does.
+grep -E '^(bleak|bluetooth|dbus-fast|habluetooth)[a-z-]*==' \
+  "$(.venv-ha-current/bin/python -c 'import pathlib, homeassistant; print(pathlib.Path(homeassistant.__file__).with_name("package_constraints.txt"))')" \
+  > .venv-ha-current/bluetooth-pins.txt
+VIRTUAL_ENV=.venv-ha-current uv pip install -e '.[test-ha-current]' \
+  --constraint .venv-ha-current/bluetooth-pins.txt
 .venv-ha-current/bin/python -m pytest -p no:respx tests/integration
 ```
 
