@@ -314,3 +314,9 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 308 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 26397c9](items/0308-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 309 | pull | closed | [fix(deps): update dependency pytest-homeassistant to v2026.12.3](items/0309-fix-deps-update-dependency-pytest-homeassistant-to-v2026-12-.md) |
 | 310 | pull | closed | [chore(deps): update debian-13-current:13-slim docker digest to faa19aa](items/0310-chore-deps-update-debian-13-current-13-slim-docker-digest-to.md) |
+| 311 | pull | closed | [chore(deps): update opensuse-leap-16-current:16.0 docker digest to 709fcfb](items/0311-chore-deps-update-opensuse-leap-16-current-16-0-docker-diges.md) |
+| 312 | issue | closed | [Track the repair for casa/cases#358](items/0312-track-the-repair-for-casa-cases-358.md) |
+| 313 | pull | closed | [fix: address alert in casa/cases#358](items/0313-fix-address-alert-in-casa-cases-358.md) |
+| 314 | pull | closed | [fix: address alert in casa/cases#358](items/0314-fix-address-alert-in-casa-cases-358.md) |
+| 315 | issue | closed | [Track the repair for casa/cases#358](items/0315-track-the-repair-for-casa-cases-358.md) |
+| 316 | pull | closed | [fix: address alert in casa/cases#358](items/0316-fix-address-alert-in-casa-cases-358.md) |

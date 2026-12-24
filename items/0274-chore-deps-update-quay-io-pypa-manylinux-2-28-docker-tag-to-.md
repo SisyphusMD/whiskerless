@@ -25,7 +25,7 @@ Held for hand review: the glibc floor check runs in CI, but no check encodes jud
 
 🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.
 
-♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.
+♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.
 
 🔕 **Ignore**: Close this PR and you won't be reminded about this update again.
 
@@ -38,13 +38,13 @@ Held for hand review: the glibc floor check runs in CI, but no check encodes jud
 Refs #211: standing issue for dependency updates.
 
 No tests: dependency pins and their generated files are checked by the existing build and test jobs.
-<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMS4yIiwibGFiZWxzIjpbIm1pbm9yLXVwZGF0ZSJdLCJ0YXJnZXRCcmFuY2giOiJtYWluIiwidXBkYXRlZEluVmVyIjoiNDUuNDMuMyJ9-->
+<!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMS4yIiwibGFiZWxzIjpbIm1pbm9yLXVwZGF0ZSJdLCJ0YXJnZXRCcmFuY2giOiJtYWluIiwidXBkYXRlZEluVmVyIjoiNDUuNDguNSJ9-->
 
 
 ## forgejo-actions, 2026-12-01T22:13:10-08:00
 
 <!-- ai-review -->
-**AI review** of `b26fc15bcd`: Clean Renovate dependency bump of the manylinux_2_28 Docker image tag and digest in packaging/release-pins.env. The change is minimal, the digest is updated consistently with the tag, the standing issue #211 is correctly referenced with Refs, and the existing CI build jobs exercise the new image.
+**AI review** of `b26fc15bcd`: Clean Renovate minor bump of the manylinux_2_28 Docker image (tag + digest updated consistently in one line). The standing issue #211 is correctly referenced with Refs rather than Closes, the diff is minimal, and the existing CI build jobs exercise the new image.
 
 No findings.
 
