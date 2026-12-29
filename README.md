@@ -320,3 +320,6 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 314 | pull | closed | [fix: address alert in casa/cases#358](items/0314-fix-address-alert-in-casa-cases-358.md) |
 | 315 | issue | closed | [Track the repair for casa/cases#358](items/0315-track-the-repair-for-casa-cases-358.md) |
 | 316 | pull | closed | [fix: address alert in casa/cases#358](items/0316-fix-address-alert-in-casa-cases-358.md) |
+| 317 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 5704adf](items/0317-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
+| 318 | pull | open | [fix(deps): update dependency pytest-homeassistant to v2026.12.4](items/0318-fix-deps-update-dependency-pytest-homeassistant-to-v2026-12-.md) |
+| 319 | pull | closed | [chore(deps): update opensuse-leap-16-current:16.0 docker digest to 3e90b7e](items/0319-chore-deps-update-opensuse-leap-16-current-16-0-docker-diges.md) |

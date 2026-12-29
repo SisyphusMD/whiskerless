@@ -2,7 +2,7 @@
 
 - Kind: pull, state: closed, by renovate, created 2026-12-19T14:16:19-08:00
 - Labels: merge-queue; milestone: none
-- refs/pull/309/head -> main, merged: True
+- renovate/pytest-homeassistant-2026.12.x -> main, merged: True
 
 This PR contains the following updates:
 
