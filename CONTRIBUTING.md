@@ -139,6 +139,27 @@ follow the Home Assistant platinum patterns (`DataUpdateCoordinator` as a push
 state container, `runtime_data`, `EntityDescription` with `value_fn`/`set_fn`
 callables, `strings.json` translations, `quality_scale.yaml`).
 
+### Models the maintainer does not own
+
+The maintainer can only test on the robots they own. Any other model is **community-supported**, and
+is listed that way only after someone who owns one agrees, on the issue that adds it, to:
+
+- reproduce problems that only that model shows;
+- test later changes to it on a real robot, with the parts of the
+  [bench plan](docs/HARDWARE-TESTING.md) that the change touches;
+- be named, by the handle they choose, next to the model in
+  [Supported devices](docs/setup/home-assistant.md#supported-devices).
+
+They can step down at any time by saying so on an issue. Until someone takes over, the model stays
+in the list with "Nobody at the moment" as its tester.
+
+A **preview** needs less: someone who will try its builds, with no promise of ongoing support. It
+is not a supported model, so it is announced in the release notes and stays out of that list.
+
+The maintainer still decides what is merged and released. A change to shared setup code (`ble/`,
+provisioning) needs a check on real hardware for every model it affects, community-supported ones
+included.
+
 ## A couple of design notes
 
 - **No options flow, on purpose.** The integration rides on Home Assistant's MQTT

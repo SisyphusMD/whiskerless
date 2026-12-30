@@ -7,9 +7,19 @@ beyond clicking *Add* on each robot as it's discovered.
 
 ## Supported devices
 
-The **Whisker Litter-Robot 4**, and only that model. The protocol was recovered
-from ESP firmware **1.1.65**, validated live on **1.1.75**, and independently
-confirmed on **1.4.4** by a two-week field capture; the settings, state and
+| Model | Support | Tested on real hardware by |
+|---|---|---|
+| Whisker Litter-Robot 4 | Maintained | The maintainer |
+
+- **Maintained:** the maintainer owns one and tests releases on it.
+- **Community-supported:** the maintainer does not own one. The person named
+  tests changes on theirs. "Nobody at the moment" means it is untested.
+
+No other model is supported yet.
+[How one can be added](../../CONTRIBUTING.md#models-the-maintainer-does-not-own).
+
+The Litter-Robot 4 protocol was recovered from ESP firmware **1.1.65**,
+validated live on **1.1.75**, and independently confirmed on **1.4.4** by a two-week field capture; the settings, state and
 activity surfaces are identical across all three. The optional **LitterHopper**
 attachment is supported and detected automatically — the hopper work came from
 that 1.4.4 install.
