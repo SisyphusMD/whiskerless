@@ -428,7 +428,7 @@ COPY --from=pip /passed /passed
 # on Leap 16 can still fail on 15.6, and nothing else here would notice. Both stages below are
 # identical apart from the base image. The sibling project runs the same pair, under the same names.
 # renovate: datasource=docker depName=opensuse-leap-16-current packageName=opensuse/leap
-FROM opensuse/leap:16.0@sha256:3e90b7ebaa1b6e6dd3334a3a1b73cf4b5dfcc9c37aabd1a90002e9a4f140edb6 AS zypper
+FROM opensuse/leap:16.0@sha256:734e603273dd69da995c4f5cb74df6e79d093ded7b5df4240be19a2892f961d5 AS zypper
 COPY packaging/retry.sh /retry
 ARG V PV DL ARCH_RPM FORGE
 RUN set -eux; zypper --non-interactive install -y curl openssl >/dev/null; command -v openssl >/dev/null
