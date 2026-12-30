@@ -6,6 +6,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- The contributing guide says how a robot model the maintainer does not own can be community-supported, and the supported-devices list shows who tests each model (#221).
 - Renovate rebases the updates it queues when `main` moves, so one that failed a check `main` has since fixed is tested again instead of waiting forever (#311).
 - Pull requests merge through the merge queue: label a green PR `merge-queue` and the queue tests it on top of `main` and merges it (#288).
 - Run checks on `gitea-mq/**` pushes and label eligible Renovate PRs (#286).
