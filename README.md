@@ -323,3 +323,5 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 317 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 5704adf](items/0317-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 318 | pull | open | [fix(deps): update dependency pytest-homeassistant to v2026.12.4](items/0318-fix-deps-update-dependency-pytest-homeassistant-to-v2026-12-.md) |
 | 319 | pull | closed | [chore(deps): update opensuse-leap-16-current:16.0 docker digest to 3e90b7e](items/0319-chore-deps-update-opensuse-leap-16-current-16-0-docker-diges.md) |
+| 320 | pull | closed | [fix(deps): update dependency aiohasupervisor to v0.12.0](items/0320-fix-deps-update-dependency-aiohasupervisor-to-v0-12-0.md) |
+| 321 | pull | closed | [chore(deps): update opensuse-leap-16-current:16.0 docker digest to 734e603](items/0321-chore-deps-update-opensuse-leap-16-current-16-0-docker-diges.md) |
