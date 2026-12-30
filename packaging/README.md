@@ -361,6 +361,8 @@ GitHub-hosted runners they existed for.
 | `CLUSTER_FORGEJO_TAP_WRITE_PAT` | Forgejo PAT with write access to `SisyphusMD/homebrew-tap`, so the submit jobs can open formula and bottle PRs. Held at the **org** level, not on this repo. |
 | `CLUSTER_FORGEJO_REGISTRY_PUSH_PAT` | Forgejo PAT with **`write:package`**, for the apt/dnf registries and for `prune-rcs` deleting from them. Held at the **org** level and shared with the sister repos' container pushes — one scope covers every package type. Needed because Forgejo scopes packages on their own: the repo-write PAT above cannot upload or delete a package, and fails with a 403 rather than anything obvious. |
 | `GPG_SIGNING_KEY` | The armoured private half of the package signing key (`CCE50015D058E9BF`). Written to a tmp file **outside** the workspace and `docker cp`'d in separately, so it is never part of a build context. |
+| `PROJECT_RULES_TOKEN` | Read-only on `SisyphusMD/.project-rules`, the owner's settings for the shared CI jobs, AI review and issue archive, which fail without it. Held at the **org** level. |
+| `ISSUE_READ_TOKEN` | Read-only on issues, so the issue-link check and the AI review can read an issue in another private repo. **Not set, and not needed:** in a public repo the shared jobs never use it, so a private issue's title cannot reach a public log. |
 
 ### Apple signing (org-scoped on Forgejo, read only by `release-macos.yml`)
 
