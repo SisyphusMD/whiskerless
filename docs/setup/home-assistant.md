@@ -11,9 +11,12 @@ beyond clicking *Add* on each robot as it's discovered.
 |---|---|---|
 | Whisker Litter-Robot 4 | Maintained | The maintainer |
 
-No other model is supported yet. One that the maintainer does not own can be
-added as **community-supported**, with a named owner who tests it:
-[how that works](../../CONTRIBUTING.md#models-the-maintainer-does-not-own).
+- **Maintained:** the maintainer owns one and tests releases on it.
+- **Community-supported:** the maintainer does not own one. The person named
+  tests changes on theirs. "Nobody at the moment" means it is untested.
+
+No other model is supported yet.
+[How one can be added](../../CONTRIBUTING.md#models-the-maintainer-does-not-own).
 
 The Litter-Robot 4 protocol was recovered from ESP firmware **1.1.65**,
 validated live on **1.1.75**, and independently confirmed on **1.4.4** by a two-week field capture; the settings, state and

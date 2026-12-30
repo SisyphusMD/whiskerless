@@ -153,8 +153,8 @@ is listed that way only after someone who owns one agrees, on the issue that add
 They can step down at any time by saying so on an issue. Until someone takes over, the model stays
 in the list with "Nobody at the moment" as its tester.
 
-A preview needs less: someone who will try its builds, with no promise of ongoing support. It is
-marked as a preview and is not listed as supported.
+A **preview** needs less: someone who will try its builds, with no promise of ongoing support. It
+is not a supported model, so it is announced in the release notes and stays out of that list.
 
 The maintainer still decides what is merged and released. A change to shared setup code (`ble/`,
 provisioning) needs a check on real hardware for every model it affects, community-supported ones
