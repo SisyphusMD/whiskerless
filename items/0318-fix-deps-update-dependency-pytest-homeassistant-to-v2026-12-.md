@@ -217,7 +217,7 @@ No tests: dependency pins and their generated files are checked by the existing 
 ## forgejo-actions, 2026-12-28T12:18:58-08:00
 
 <!-- ai-review -->
-**AI review** of `cd051e4441`: Clean Renovate patch bump of pytest-homeassistant from 2026.12.3 to 2026.12.4 in the test-ha-current extra. Single-line change, references the standing dependency-update issue, and the existing test suite exercises the new version.
+**AI review** of `ebeb107a2c`: Clean single-line patch bump of pytest-homeassistant in the test-ha-current extra, properly scoped to the standing Renovate issue #211. No problems found.
 
 No findings.
 

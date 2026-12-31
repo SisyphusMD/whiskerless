@@ -224,7 +224,7 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 218 | issue | closed | [Require opt-in for unknown LR4 command types](items/0218-require-opt-in-for-unknown-lr4-command-types.md) |
 | 219 | issue | closed | [Enforce verified value ranges for LR4 setting writes](items/0219-enforce-verified-value-ranges-for-lr4-setting-writes.md) |
 | 220 | pull | closed | [chore(deps): update dependency sisyphusmd/project-rules to v0.3.1 - autoclosed](items/0220-chore-deps-update-dependency-sisyphusmd-project-rules-to-v0-.md) |
-| 221 | issue | open | [Document community support for robot models maintainers do not own](items/0221-document-community-support-for-robot-models-maintainers-do-n.md) |
+| 221 | issue | closed | [Document community support for robot models maintainers do not own](items/0221-document-community-support-for-robot-models-maintainers-do-n.md) |
 | 222 | issue | open | [Prove unattended robot provisioning in CI](items/0222-prove-unattended-robot-provisioning-in-ci.md) |
 | 223 | pull | closed | [Publish the verified release pull request](items/0223-publish-the-verified-release-pull-request.md) |
 | 224 | issue | closed | [Publish Homebrew Tap updates through pull requests](items/0224-publish-homebrew-tap-updates-through-pull-requests.md) |
@@ -325,3 +325,9 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 319 | pull | closed | [chore(deps): update opensuse-leap-16-current:16.0 docker digest to 3e90b7e](items/0319-chore-deps-update-opensuse-leap-16-current-16-0-docker-diges.md) |
 | 320 | pull | closed | [fix(deps): update dependency aiohasupervisor to v0.12.0](items/0320-fix-deps-update-dependency-aiohasupervisor-to-v0-12-0.md) |
 | 321 | pull | closed | [chore(deps): update opensuse-leap-16-current:16.0 docker digest to 734e603](items/0321-chore-deps-update-opensuse-leap-16-current-16-0-docker-diges.md) |
+| 322 | pull | closed | [docs(packaging): list the two missing secrets and test the table against the workflows (SisyphusMD/dreame-valetudo#339)](items/0322-docs-packaging-list-the-two-missing-secrets-and-test-the-tab.md) |
+| 323 | pull | closed | [docs: define the two support levels and keep previews out of the supported list (#221)](items/0323-docs-define-the-two-support-levels-and-keep-previews-out-of-.md) |
+| 324 | pull | closed | [chore(deps): update opensuse-leap-16-current:16.0 docker digest to b948219](items/0324-chore-deps-update-opensuse-leap-16-current-16-0-docker-diges.md) |
+| 325 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 450d0e1](items/0325-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
+| 326 | issue | closed | [A failed macOS scope job lets a pull request merge without its macOS tests](items/0326-a-failed-macos-scope-job-lets-a-pull-request-merge-without-i.md) |
+| 327 | pull | closed | [ci(macos): run the required macOS jobs when the scope job fails (a skipped required check lets a merge through untested, #326)](items/0327-ci-macos-run-the-required-macos-jobs-when-the-scope-job-fail.md) |
