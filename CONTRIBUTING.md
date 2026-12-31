@@ -294,6 +294,7 @@ The `tests.yml` and `macos.yml` workflows in `.forgejo/workflows/` report the
 following required checks on `main`.
 
 - `CI / Compile-check the release path (bundle, packages, formula) (pull_request)`
+- `CI / hassfest (HA manifest validation) (pull_request)`
 - `CI / Lint, type-check, test (library, 3.11 floor) (pull_request)`
 - `CI / Lint, type-check, test (library, current) (pull_request)`
 - `CI / Shell scripts and documentation links (pull_request)`
@@ -305,7 +306,13 @@ following required checks on `main`.
 
 Merges to `main` go through the merge queue, whose `gitea-mq` check is also
 required. The queue tests each PR merged onto `main` on a `gitea-mq/**` push and
-waits for the seven `CI` contexts (reported as `(push)`) and both macOS contexts.
+waits for the eight `CI` contexts (reported as `(push)`) and both macOS contexts.
+
+`CI / HACS (repository validation) (pull_request)` also runs on pull requests from a
+branch here but is not required: it needs GitHub and the asynchronous mirror there, so
+an outage at GitHub would stop every merge, and it is skipped on the merge queue's
+temporary commits. Look at it before queueing a change to `hacs.json`, the manifest or
+the brand images.
 
 The `CI` jobs use the self-hosted `ubuntu-latest` runner, with Docker and Buildx
 for the packaging checks. The `macos-15-vm` and `macos-27-vm` runners need Homebrew.
