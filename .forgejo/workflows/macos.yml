@@ -43,7 +43,8 @@ jobs:
   macos:
     name: macOS ${{ matrix.tier }} (${{ matrix.runner }})
     needs: scope
-    if: needs.scope.outputs.macos != 'false'
+    # Also when the scope job failed: a skipped required check would let the merge through untested.
+    if: ${{ !cancelled() && needs.scope.outputs.macos != 'false' }}
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
