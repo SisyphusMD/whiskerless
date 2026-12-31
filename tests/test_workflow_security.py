@@ -214,6 +214,8 @@ def test_gated_workflows_are_safe_to_gate_on() -> None:
             assert job.get("needs") == "scope", f"{name}: {job_name} does not wait for the scope"
             assert "needs.scope.outputs.macos != 'false'" in str(job.get("if")), \
                 f"{name}: {job_name} does not honour the scope, or skips on a missing verdict"
+            # Without it a failed scope job skips these, and a skipped required check lets a merge through.
+            assert "!cancelled()" in str(job.get("if")), f"{name}: {job_name} is skipped when the scope job fails"
 
         for condition in _conditions(document):
             assert "github.ref" not in condition and "head_branch" not in condition, \
