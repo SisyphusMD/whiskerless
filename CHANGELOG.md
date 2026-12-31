@@ -6,6 +6,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- hassfest is required before a merge. The contributing guide says why the HACS check is not (SisyphusMD/project-rules#265).
 - The macOS checks also run when the job that decides whether they are needed fails. They were skipped then, which let a pull request merge without them (#326).
 - The contributing guide says how a robot model the maintainer does not own can be community-supported, and the supported-devices list shows who tests each model (#221).
 - Renovate rebases the updates it queues when `main` moves, so one that failed a check `main` has since fixed is tested again instead of waiting forever (#311).
