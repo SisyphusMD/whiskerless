@@ -277,7 +277,7 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 271 | pull | closed | [chore(deps): update ghcr.io/hacs/action:main docker digest to cd00fe1](items/0271-chore-deps-update-ghcr-io-hacs-action-main-docker-digest-to-.md) |
 | 272 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 257de4d](items/0272-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 273 | pull | closed | [chore(deps): update ubuntu-26.04-current:26.04 docker digest to 2431ef4](items/0273-chore-deps-update-ubuntu-26-04-current-26-04-docker-digest-t.md) |
-| 274 | pull | open | [chore(deps): update quay.io/pypa/manylinux_2_28 docker tag to v2026.12.26-1](items/0274-chore-deps-update-quay-io-pypa-manylinux-2-28-docker-tag-to-.md) |
+| 274 | pull | open | [chore(deps): update quay.io/pypa/manylinux_2_28 docker tag to v2026.12.31-1](items/0274-chore-deps-update-quay-io-pypa-manylinux-2-28-docker-tag-to-.md) |
 | 275 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 82cc3e9](items/0275-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 276 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 75a1803](items/0276-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 277 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to fde7847](items/0277-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
@@ -331,3 +331,5 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 325 | pull | closed | [chore(deps): update ghcr.io/home-assistant/hassfest:latest docker digest to 450d0e1](items/0325-chore-deps-update-ghcr-io-home-assistant-hassfest-latest-doc.md) |
 | 326 | issue | closed | [A failed macOS scope job lets a pull request merge without its macOS tests](items/0326-a-failed-macos-scope-job-lets-a-pull-request-merge-without-i.md) |
 | 327 | pull | closed | [ci(macos): run the required macOS jobs when the scope job fails (a skipped required check lets a merge through untested, #326)](items/0327-ci-macos-run-the-required-macos-jobs-when-the-scope-job-fail.md) |
+| 328 | pull | closed | [WIP: test: prove hassfest fails (throwaway, never merge)](items/0328-wip-test-prove-hassfest-fails-throwaway-never-merge.md) |
+| 329 | pull | closed | [chore(ci): list hassfest as required and say why HACS is not (nothing explained either, SisyphusMD/project-rules#265)](items/0329-chore-ci-list-hassfest-as-required-and-say-why-hacs-is-not-n.md) |

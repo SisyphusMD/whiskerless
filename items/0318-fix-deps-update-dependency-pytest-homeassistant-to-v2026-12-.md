@@ -217,11 +217,12 @@ No tests: dependency pins and their generated files are checked by the existing 
 ## forgejo-actions, 2026-12-28T12:18:58-08:00
 
 <!-- ai-review -->
-**AI review** of `ebeb107a2c`: Clean single-line patch bump of pytest-homeassistant in the test-ha-current extra, properly scoped to the standing Renovate issue #211. No problems found.
+**AI review** of `93a5fd3e06`: Clean single-line patch bump of pytest-homeassistant from 2026.12.3 to 2026.12.4 in the test-ha-current extra. The change is minimal, correctly scoped, references the standing Renovate issue #211, and is validated by the existing integration test suite.
 
 No findings.
 
 Disagree? Reply on this PR with your reasoning; the reviewer re-reads every reply.
+<!-- ai-review-input fec8ca4e54f964146a361c54f381ff39a7039c50ed10bf0afaa767bdd24d54dc -->
 <!-- ai-review-state W10= -->
 
 ## gitea-mq-bot, 2026-12-28T13:29:32-08:00
