@@ -333,3 +333,4 @@ Generated nightly from the primary Forgejo; do not edit. `json/` holds the full 
 | 327 | pull | closed | [ci(macos): run the required macOS jobs when the scope job fails (a skipped required check lets a merge through untested, #326)](items/0327-ci-macos-run-the-required-macos-jobs-when-the-scope-job-fail.md) |
 | 328 | pull | closed | [WIP: test: prove hassfest fails (throwaway, never merge)](items/0328-wip-test-prove-hassfest-fails-throwaway-never-merge.md) |
 | 329 | pull | closed | [chore(ci): list hassfest as required and say why HACS is not (nothing explained either, SisyphusMD/project-rules#265)](items/0329-chore-ci-list-hassfest-as-required-and-say-why-hacs-is-not-n.md) |
+| 330 | pull | open | [chore(deps): update quay.io/pypa/manylinux_2_28 docker tag to v2027](items/0330-chore-deps-update-quay-io-pypa-manylinux-2-28-docker-tag-to-.md) |
